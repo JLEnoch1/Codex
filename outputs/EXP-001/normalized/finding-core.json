@@ -1,0 +1,42 @@
+{
+  "confidence": "high",
+  "coverage_status": "STATIC_COMPLETE_FOR_TARGET_RULE",
+  "decision_owner": {
+    "component": "deterministic-exp001-finding-engine",
+    "policy_digest": "6eff84068e70a1c0f0471607a652dd5b6b852196e78eb9002e6298daa36fb651",
+    "version": "1.0.0"
+  },
+  "evidence_level": "E3",
+  "evidence_refs": [
+    "tp:f292e7d066202b1e8196ac815e70057c5e74946c48e3939100504515fd4fd905",
+    "ev:2e1e64ec212e26df54242157cc4ad3c57a9f0701af1f263aa7ec01d2637bf8ce",
+    "ev:04c7b123d8aa97fe55ae7d5e72c006b68d4cc67faa272bc98c6854af5be06c30",
+    "ev:b0e12c48e0f1994e37dc9c8c3402c5d6376a5b623138aac83bda4012f1edc22d",
+    "ev:3fbe58c88739bc86bdf28fc2265f7226860f06ff51c537bbfb0573d3302db02d",
+    "ev:2d3da6ab205f114f07ff995c643606b936dcae71552c9b56aed9ce12ac03b6be",
+    "ev:7fe5a19b9c1f290bb0e96ff215b2e78a4cd90b36a078f364d7ae83f75af78740",
+    "ev:1ed9c75c710e2101cb212d4ca4bfc986728127bc08776f085bc3aeee4f6e9650"
+  ],
+  "finding_id": "finding:cff5811cb8c099f7b03c61b09dab0906c33e8942be2de4ddd5cb38fe798e56eb",
+  "limitations": [
+    "Synthetic, team-owned, single-DEX, un-obfuscated fixture only.",
+    "Static reachability is not proof that a runtime request succeeded.",
+    "JADX is a non-binding display view and does not decide the Finding.",
+    "StubDroid summaries from the verified FlowDroid distribution are required to model String.getBytes propagation.",
+    "The Android 36.1 platform JAR was used to analyze a targetSdk 35 fixture because no android-35 platform was installed."
+  ],
+  "rule_id": "ANDROID-DEVICE-ID-UNAPPROVED-NETWORK-001",
+  "rule_version": "exp001.2026-07-24.1",
+  "runtime_status": "NOT_REQUESTED",
+  "scan_id": "scan:EXP-001-positive",
+  "schema_version": "finding-core/v1",
+  "severity": {
+    "cvss_vector": null,
+    "cvss_version": null,
+    "rating": "medium",
+    "rationale": "EXP-001 has no production threat model; CVSS is intentionally not inferred from a synthetic fixture."
+  },
+  "title_key": "device_identifier_to_unapproved_network_domain",
+  "verdict": "HIGH_CONFIDENCE_STATIC",
+  "version": 1
+}

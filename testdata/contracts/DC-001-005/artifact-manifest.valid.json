@@ -1,0 +1,26 @@
+{
+  "schema_version": "artifact-manifest/v1",
+  "apk_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "size_bytes": 4096,
+  "signer_sha256": [
+    "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  ],
+  "dex_files": [
+    {
+      "path": "classes.dex",
+      "sha256": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "size_bytes": 2048,
+      "method_ids": 32
+    }
+  ],
+  "features": {
+    "multi_dex": false,
+    "obfuscation_status": "CLEAR",
+    "dynamic_loading_status": "ABSENT"
+  },
+  "producer": {
+    "name": "apk-source-sink",
+    "version": "0.0.0-dev",
+    "sha256": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  }
+}

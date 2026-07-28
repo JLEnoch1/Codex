@@ -1,0 +1,36 @@
+{
+  "task": "T025",
+  "checkpoint": "Phase 2",
+  "timestamp": "2026-07-27T08:10:29Z",
+  "command": "make test-unit test-contract",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "foundational_gates": {
+    "bounded_strict_json_parser": "passed",
+    "local_draft_2020_12_schemas": {
+      "status": "passed",
+      "accepted_schema_count": 19,
+      "contracts": "CT-001-019"
+    },
+    "rfc_8785_canonical_identity": "passed",
+    "request_and_scan_state_invariants": "passed",
+    "fake_worker_executor_lifecycle": "passed",
+    "safe_non_overwriting_filesystem": "passed",
+    "immutable_local_profile_identity": "passed"
+  },
+  "artifacts": {
+    "internal_go_sources": "sha256:3f395293a8d1cba8a1624c659e4a1d52ef9243cb8a74be215d7d3fb6c9bc39b6",
+    "schemas_v1_tree": "sha256:e65561484a83adff54c5bd31db04d8634a76a0dd5692ac21580b8b1e651181b8",
+    "task_evidence_through_T024": "sha256:1a52f6a5fcad47d6207b2463906065926b18314519f5f7b8f3f1c901d648d514"
+  },
+  "stop_conditions": {
+    "foundational_gate_failures": 0,
+    "repeated_unresolved_causes": 0
+  }
+}

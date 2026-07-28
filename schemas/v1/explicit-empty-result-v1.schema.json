@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:explicit-empty-result:v1",
+  "title": "explicit-empty-result/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_sha256", "rule_id", "profile_sha256", "completion_ref", "policy_exclusions", "finding_count", "outcome"],
+  "properties": {
+    "schema_version": {"const": "explicit-empty-result/v1"},
+    "artifact_sha256": {"$ref": "#/$defs/digest"},
+    "rule_id": {"const": "ANDROID-DEVICE-ID-UNAPPROVED-NETWORK-001"},
+    "profile_sha256": {"$ref": "#/$defs/digest"},
+    "completion_ref": {"$ref": "#/$defs/path"},
+    "policy_exclusions": {"type": "array", "maxItems": 1024, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 253}},
+    "finding_count": {"const": 0},
+    "outcome": {"const": "COMPLETE_NO_TARGET_FINDING"}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "path": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[^\\u0000]+$"}
+  }
+}

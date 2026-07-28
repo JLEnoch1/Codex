@@ -1,0 +1,27 @@
+{
+  "task": "T018",
+  "timestamp": "2026-07-27T07:53:43Z",
+  "command": "make test-unit TEST=UT-005",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "tests": [
+      "TestUT005RequestAndAcceptedScanOutcomeMatrices",
+      "TestUT005StableReasonTransitionMatrix"
+    ],
+    "request_rejection": "exit 2, no scan ID, no scan state, null finding count",
+    "accepted_matrix": {
+      "COMPLETE_FINDINGS": "exit 0, positive count, completion proof",
+      "COMPLETE_NO_TARGET_FINDING": "exit 0, zero count, completion proof",
+      "UNSUPPORTED": "exit 3, null count, stable reason",
+      "INCOMPLETE": "exit 4, null count, stable reason and failure class"
+    }
+  },
+  "artifacts": {
+    "internal/coordinator/state.go": "sha256:7779a122cf3b032f0a47797a82994437260456cc35e249118299dbb42949fade",
+    "internal/coordinator/state_test.go": "sha256:063a15dc0cbfcb468d546c982711e5639817c8f56396c86d46d836c3b510f6cc"
+  }
+}

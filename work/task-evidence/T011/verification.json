@@ -1,0 +1,32 @@
+{
+  "task": "T011",
+  "timestamp": "2026-07-27T07:34:16Z",
+  "command": "make test-contract TEST=CT-006-009 EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "test": "TestCT006009ProfileWorkerContracts",
+    "observed_marker": "EXPECTED_ASSERTION_FAILURE:CT-006-009",
+    "expected_red_assertion": "T015 local Draft 2020-12 registry is pending",
+    "contracts": [
+      "DC-006",
+      "DC-007",
+      "DC-008",
+      "DC-009"
+    ],
+    "mandatory_negative_oracles": [
+      "missing immutable profile identity",
+      "unknown output schema major",
+      "worker host network plus writable input expansion",
+      "EMPTY without completion proof",
+      "EMPTY with fatal status"
+    ]
+  },
+  "artifacts": {
+    "tests/contract/profile_worker_contracts_test.go": "sha256:646d154b0dd62757d3940a40b226be6b0af8cd662ddf2a75a0f8b6851ccb085f",
+    "testdata/contracts/DC-006-009": "sha256:309bcbcead8beb1b03e81d45f0e108d4427fd55b81cdeb45a1e58a26e0c69e95"
+  }
+}

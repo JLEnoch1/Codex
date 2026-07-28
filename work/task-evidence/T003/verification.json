@@ -1,0 +1,26 @@
+{
+  "task": "T003",
+  "timestamp": "2026-07-27T07:03:41Z",
+  "command": "go mod verify",
+  "result": {
+    "exit_code": 0,
+    "stdout": "all modules verified"
+  },
+  "direct_modules": [
+    "github.com/cyberphone/json-canonicalization@v0.0.0-20241213102144-19d51d7fe467",
+    "github.com/santhosh-tekuri/jsonschema/v6@v6.0.2"
+  ],
+  "transitive_modules": [
+    "github.com/dlclark/regexp2@v1.11.0",
+    "golang.org/x/text@v0.14.0"
+  ],
+  "files": {
+    "go.mod": "sha256:298e4e2e3da51f3f47b402c01ae01920f52c38d91306987015e8590ccca5211c",
+    "go.sum": "sha256:205843fe09a915001e1803260e5dbcba2f9bf1deb4033a293ccdb7048fc7bc97",
+    "build/lockfiles/go-modules.lock": "sha256:2a3e534d1c8e9ddb4c4d1ed13ff14e3ab364559758c865cd9d6c6e730bfa47cd"
+  },
+  "notes": [
+    "The jsoncanonicalizer package is imported from the github.com/cyberphone/json-canonicalization module root; the accepted sums match research.md.",
+    "Module archives were fetched through a mirror and verified against the accepted Go module sums."
+  ]
+}

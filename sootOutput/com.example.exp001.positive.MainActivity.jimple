@@ -1,0 +1,266 @@
+public final class com.example.exp001.positive.MainActivity extends android.app.Activity implements ComponentDataExchangeInterface
+{
+    private static final java.lang.String TEST_ENDPOINT;
+    public android.content.Intent ipcResultIntent;
+    public android.content.Intent ipcIntent;
+
+    public 'void' <init>()
+    {
+        com.example.exp001.positive.MainActivity this;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        specialinvoke this.<android.app.Activity: 'void' <init>()>();
+
+        return;
+    }
+
+    private 'void' forwardToNetwork(java.lang.String)
+    {
+        java.lang.String $r0;
+        com.example.exp001.positive.MainActivity this;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        $r0 := @parameter0: java.lang.String;
+
+        specialinvoke this.<com.example.exp001.positive.MainActivity: 'void' transmit(java.lang.String)>($r0);
+
+        return;
+    }
+
+    private java.lang.String readDeviceIdentifier()
+    {
+        java.lang.String $r1;
+        com.example.exp001.positive.MainActivity this;
+        android.content.ContentResolver $r0;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        $r0 = virtualinvoke this.<com.example.exp001.positive.MainActivity: android.content.ContentResolver getContentResolver()>();
+
+        $r1 = staticinvoke <android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver,java.lang.String)>($r0, "android_id");
+
+        return $r1;
+    }
+
+    private 'void' transmit(java.lang.String)
+    {
+        java.net.HttpURLConnection $r2;
+        java.io.OutputStream $r5;
+        java.lang.Throwable $r6, $r7;
+        'byte'[] $r4;
+        com.example.exp001.positive.MainActivity this;
+        java.net.URL $r11;
+        java.nio.charset.Charset $r3;
+        java.net.URLConnection $r1;
+        java.lang.String $r0;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        $r0 := @parameter0: java.lang.String;
+
+        $r8 = null;
+
+        $r9 = null;
+
+     label01:
+        $r11 = new java.net.URL;
+
+     label02:
+        specialinvoke $r11.<java.net.URL: 'void' <init>(java.lang.String)>("https://collector.invalid/upload");
+
+        $r1 = virtualinvoke $r11.<java.net.URL: java.net.URLConnection openConnection()>();
+
+     label03:
+        $r2 = (java.net.HttpURLConnection) $r1;
+
+     label04:
+        virtualinvoke $r2.<java.net.HttpURLConnection: 'void' setRequestMethod(java.lang.String)>("POST");
+
+        virtualinvoke $r2.<java.net.HttpURLConnection: 'void' setDoOutput('boolean')>(true);
+
+     label05:
+        $r3 = <java.nio.charset.StandardCharsets: java.nio.charset.Charset UTF_8>;
+
+     label06:
+        $r4 = virtualinvoke $r0.<java.lang.String: 'byte'[] getBytes(java.nio.charset.Charset)>($r3);
+
+        $r5 = virtualinvoke $r2.<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>();
+
+        virtualinvoke $r5.<java.io.OutputStream: 'void' write('byte'[])>($r4);
+
+        virtualinvoke $r5.<java.io.OutputStream: 'void' close()>();
+
+     label07:
+        if $r2 == null goto label15;
+
+        virtualinvoke $r2.<java.net.HttpURLConnection: 'void' disconnect()>();
+
+        return;
+
+     label08:
+        $r10 := @caughtexception;
+
+        $r9 = $r2;
+
+        goto label11;
+
+     label09:
+        $r6 := @caughtexception;
+
+        $r8 = $r2;
+
+        goto label14;
+
+     label10:
+        $r10 := @caughtexception;
+
+     label11:
+        if $r9 == null goto label12;
+
+        virtualinvoke $r9.<java.net.HttpURLConnection: 'void' disconnect()>();
+
+     label12:
+        throw $r10;
+
+     label13:
+        $r7 := @caughtexception;
+
+     label14:
+        if $r8 == null goto label15;
+
+        virtualinvoke $r8.<java.net.HttpURLConnection: 'void' disconnect()>();
+
+     label15:
+        return;
+
+        catch java.io.IOException from label02 to label03 with label13;
+        catch java.lang.Throwable from label01 to label02 with label10;
+        catch java.lang.Throwable from label02 to label04 with label10;
+        catch java.io.IOException from label04 to label05 with label09;
+        catch java.io.IOException from label06 to label07 with label09;
+        catch java.lang.Throwable from label04 to label07 with label08;
+    }
+
+    protected 'void' onCreate(android.os.Bundle)
+    {
+        java.lang.String $r0;
+        android.os.Bundle $r1;
+        com.example.exp001.positive.MainActivity this;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        $r1 := @parameter0: android.os.Bundle;
+
+        specialinvoke this.<android.app.Activity: 'void' onCreate(android.os.Bundle)>($r1);
+
+        $r0 = specialinvoke this.<com.example.exp001.positive.MainActivity: java.lang.String readDeviceIdentifier()>();
+
+        specialinvoke this.<com.example.exp001.positive.MainActivity: 'void' forwardToNetwork(java.lang.String)>($r0);
+
+        return;
+    }
+
+    public android.content.Intent getResultIntent()
+    {
+        android.content.Intent 'ret';
+        com.example.exp001.positive.MainActivity this;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        'ret' = this.<com.example.exp001.positive.MainActivity: android.content.Intent ipcResultIntent>;
+
+        return 'ret';
+    }
+
+    public 'void' setResultIntent(android.content.Intent)
+    {
+        android.content.Intent parameter0;
+        com.example.exp001.positive.MainActivity this;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        parameter0 := @parameter0: android.content.Intent;
+
+        this.<com.example.exp001.positive.MainActivity: android.content.Intent ipcResultIntent> = parameter0;
+
+        return;
+    }
+
+    public android.content.Intent getDataIntent()
+    {
+        android.content.Intent retValue;
+        com.example.exp001.positive.MainActivity this;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        retValue = this.<com.example.exp001.positive.MainActivity: android.content.Intent ipcIntent>;
+
+        return retValue;
+    }
+
+    public 'void' setDataIntent(android.content.Intent)
+    {
+        android.content.Intent parameter0;
+        com.example.exp001.positive.MainActivity this;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        parameter0 := @parameter0: android.content.Intent;
+
+        this.<com.example.exp001.positive.MainActivity: android.content.Intent ipcIntent> = parameter0;
+
+        return;
+    }
+
+    public android.content.Intent getIntent()
+    {
+        android.content.Intent $r0;
+        com.example.exp001.positive.MainActivity this;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        $r0 = interfaceinvoke this.<ComponentDataExchangeInterface: android.content.Intent getDataIntent()>();
+
+        return $r0;
+    }
+
+    public 'void' setIntent(android.content.Intent)
+    {
+        android.content.Intent parameter0;
+        com.example.exp001.positive.MainActivity this;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        parameter0 := @parameter0: android.content.Intent;
+
+        interfaceinvoke this.<ComponentDataExchangeInterface: 'void' setDataIntent(android.content.Intent)>(parameter0);
+
+        return;
+    }
+
+    public 'void' setResult('int', android.content.Intent)
+    {
+        'int' parameter0;
+        android.content.Intent parameter1;
+        com.example.exp001.positive.MainActivity this;
+
+        this := @this: com.example.exp001.positive.MainActivity;
+
+        parameter0 := @parameter0: 'int';
+
+        parameter1 := @parameter1: android.content.Intent;
+
+        interfaceinvoke this.<ComponentDataExchangeInterface: 'void' setResultIntent(android.content.Intent)>(parameter1);
+
+        return;
+    }
+
+    public static 'void' <clinit>()
+    {
+        <com.example.exp001.positive.MainActivity: java.lang.String TEST_ENDPOINT> = "https://collector.invalid/upload";
+
+        return;
+    }
+}

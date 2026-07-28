@@ -1,0 +1,22 @@
+{
+  "exact_dex_anchor_count": 6,
+  "finding_core_hash_basis": "SHA-256 of UTF-8 canonical JSON with sorted keys and no insignificant whitespace",
+  "finding_core_identical": true,
+  "finding_core_sha256": "b23a8f4ff9ef4d861217cfb3b089177fdc571b96ce7b749b719ff253a5d1cdc8",
+  "finding_id": "finding:cff5811cb8c099f7b03c61b09dab0906c33e8942be2de4ddd5cb38fe798e56eb",
+  "negative_results": [
+    0,
+    0,
+    0
+  ],
+  "network_evidence_id": "ev:2e1e64ec212e26df54242157cc4ad3c57a9f0701af1f263aa7ec01d2637bf8ce",
+  "path_node_count": 6,
+  "positive_results": [
+    1,
+    1,
+    1
+  ],
+  "positive_semantic_identical": true,
+  "status": "PASS",
+  "taint_path_id": "tp:f292e7d066202b1e8196ac815e70057c5e74946c48e3939100504515fd4fd905"
+}

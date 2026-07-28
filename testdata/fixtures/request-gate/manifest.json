@@ -1,0 +1,131 @@
+{
+  "schema_version": "request-gate-fixtures/v1",
+  "verification_time": "2026-07-27T00:00:00Z",
+  "accepted_subject": "com.example.authorized",
+  "artifacts": [
+    {
+      "apk_ref": "authorized.apk",
+      "apk_sha256": "sha256:8c2d7b12c2ba7648c56e8ed1a57f2ef83352167a74ce4722f0039f6f2ae26c98",
+      "size_bytes": 151,
+      "authorization_refs": [
+        "authorization.current.json",
+        "authorization.expired.json",
+        "authorization.out-of-scope.json",
+        "authorization.artifact-mismatched.json"
+      ]
+    }
+  ],
+  "shared": {
+    "profile_ref": "scan-profile.json",
+    "allowlist_ref": "allowed-domains.json",
+    "explicit_empty_allowlist_ref": "allowed-domains.explicit-empty.json"
+  },
+  "output_oracles": {
+    "absent": {
+      "path": "outputs/absent",
+      "setup": "leave_absent",
+      "eligible": true
+    },
+    "existing_empty": {
+      "path": "outputs/existing-empty",
+      "setup": "create_empty_directory",
+      "eligible": true
+    },
+    "non_empty": {
+      "path": "outputs/non-empty",
+      "setup": "copy_seed_directory",
+      "seed_ref": "outputs/non-empty.seed",
+      "sentinel_ref": "outputs/non-empty.seed/sentinel.txt",
+      "sentinel_sha256": "sha256:54042f1493ca3be67c2561e2c1cc25a0e458ab43877b4fda707ff70044141382",
+      "eligible": false
+    }
+  },
+  "scenarios": [
+    {
+      "name": "authorized",
+      "apk_ref": "authorized.apk",
+      "authorization_ref": "authorization.current.json",
+      "allowlist_ref": "allowed-domains.json",
+      "output_oracle": "absent",
+      "expected_decision": "ACCEPT"
+    },
+    {
+      "name": "missing-authorization",
+      "apk_ref": "authorized.apk",
+      "authorization_ref": null,
+      "allowlist_ref": "allowed-domains.json",
+      "output_oracle": "absent",
+      "expected_decision": "REJECT",
+      "expected_reason": "AUTH_REQUIRED"
+    },
+    {
+      "name": "expired-authorization",
+      "apk_ref": "authorized.apk",
+      "authorization_ref": "authorization.expired.json",
+      "allowlist_ref": "allowed-domains.json",
+      "output_oracle": "absent",
+      "expected_decision": "REJECT",
+      "expected_reason": "AUTH_EXPIRED"
+    },
+    {
+      "name": "valid-but-out-of-scope",
+      "apk_ref": "authorized.apk",
+      "authorization_ref": "authorization.out-of-scope.json",
+      "allowlist_ref": "allowed-domains.json",
+      "output_oracle": "absent",
+      "expected_decision": "REJECT",
+      "expected_reason": "AUTH_SCOPE_MISMATCH"
+    },
+    {
+      "name": "artifact-mismatched",
+      "apk_ref": "authorized.apk",
+      "authorization_ref": "authorization.artifact-mismatched.json",
+      "allowlist_ref": "allowed-domains.json",
+      "output_oracle": "absent",
+      "expected_decision": "REJECT",
+      "expected_reason": "AUTH_ARTIFACT_MISMATCH"
+    },
+    {
+      "name": "missing-allowlist",
+      "apk_ref": "authorized.apk",
+      "authorization_ref": "authorization.current.json",
+      "allowlist_ref": null,
+      "output_oracle": "absent",
+      "expected_decision": "REJECT",
+      "expected_reason": "INPUT_ALLOWLIST_REQUIRED"
+    },
+    {
+      "name": "explicit-empty-allowlist",
+      "apk_ref": "authorized.apk",
+      "authorization_ref": "authorization.current.json",
+      "allowlist_ref": "allowed-domains.explicit-empty.json",
+      "output_oracle": "absent",
+      "expected_decision": "ACCEPT"
+    },
+    {
+      "name": "absent-output",
+      "apk_ref": "authorized.apk",
+      "authorization_ref": "authorization.current.json",
+      "allowlist_ref": "allowed-domains.json",
+      "output_oracle": "absent",
+      "expected_decision": "ACCEPT"
+    },
+    {
+      "name": "existing-empty-output",
+      "apk_ref": "authorized.apk",
+      "authorization_ref": "authorization.current.json",
+      "allowlist_ref": "allowed-domains.json",
+      "output_oracle": "existing_empty",
+      "expected_decision": "ACCEPT"
+    },
+    {
+      "name": "non-empty-output",
+      "apk_ref": "authorized.apk",
+      "authorization_ref": "authorization.current.json",
+      "allowlist_ref": "allowed-domains.json",
+      "output_oracle": "non_empty",
+      "expected_decision": "REJECT",
+      "expected_reason": "INPUT_OUTPUT_NOT_EMPTY"
+    }
+  ]
+}

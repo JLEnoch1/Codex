@@ -1,0 +1,8 @@
+{
+  "schema_version": "authorization-receipt/v1",
+  "attestation_sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "artifact_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "verification_result": "VERIFIED",
+  "verified_at": "2026-07-27T00:00:01Z",
+  "authority_reference": "ticket:SEC-1234"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:report:v1",
+  "title": "report/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scan_id", "artifact_sha256", "profile_sha256", "terminal_state", "summary", "impact", "evidence_refs", "remediation", "retest", "limitations", "template_sha256", "runtime_confirmed"],
+  "properties": {
+    "schema_version": {"const": "report/v1"},
+    "scan_id": {"type": "string", "pattern": "^scan:[a-z0-9-]{8,128}$"},
+    "artifact_sha256": {"$ref": "#/$defs/digest"},
+    "profile_sha256": {"$ref": "#/$defs/digest"},
+    "terminal_state": {"enum": ["COMPLETE_FINDINGS", "COMPLETE_NO_TARGET_FINDING", "UNSUPPORTED", "INCOMPLETE"]},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 8192},
+    "impact": {"type": "string", "minLength": 1, "maxLength": 8192},
+    "evidence_refs": {"type": "array", "maxItems": 20000, "uniqueItems": true, "items": {"$ref": "#/$defs/path"}},
+    "remediation": {"type": "string", "minLength": 1, "maxLength": 32768},
+    "retest": {"type": "string", "minLength": 1, "maxLength": 16384},
+    "limitations": {"type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 2048}},
+    "template_sha256": {"$ref": "#/$defs/digest"},
+    "runtime_confirmed": {"const": false}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "path": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[^\\u0000]+$"}
+  }
+}

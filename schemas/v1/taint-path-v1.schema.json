@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:taint-path:v1",
+  "title": "taint-path/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "path_id", "artifact_sha256", "source_anchor_id", "nodes", "sink_anchor_id", "complete", "producer"],
+  "properties": {
+    "schema_version": {"const": "taint-path/v1"},
+    "path_id": {"type": "string", "pattern": "^tp:[0-9a-f]{64}$"},
+    "artifact_sha256": {"$ref": "#/$defs/digest"},
+    "source_anchor_id": {"$ref": "#/$defs/anchor"},
+    "nodes": {"type": "array", "minItems": 2, "maxItems": 20000, "items": {"type": "object", "additionalProperties": false, "required": ["ordinal", "kind", "anchor_id"], "properties": {"ordinal": {"type": "integer", "minimum": 0, "maximum": 19999}, "kind": {"enum": ["SOURCE", "PROPAGATION", "SINK"]}, "anchor_id": {"$ref": "#/$defs/anchor"}}}},
+    "sink_anchor_id": {"$ref": "#/$defs/anchor"},
+    "complete": {"const": true},
+    "producer": {"$ref": "#/$defs/producer"}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "anchor": {"type": "string", "pattern": "^anchor:[0-9a-f]{64}$"},
+    "producer": {"type": "object", "additionalProperties": false, "required": ["name", "version", "sha256"], "properties": {"name": {"const": "deterministic-decision-kernel"}, "version": {"type": "string", "minLength": 1, "maxLength": 128}, "sha256": {"$ref": "#/$defs/digest"}}}
+  }
+}

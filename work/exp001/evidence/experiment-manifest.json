@@ -1,0 +1,82 @@
+{
+  "artifacts": {
+    "negative_apk": {
+      "class_defs": 1,
+      "classes_dex_sha256": "931dc5919cad04e028b9f2be122b56132533203f716b67487168a41100d09f50",
+      "defined_methods": 5,
+      "dex_method_ids": 18,
+      "file": "fixtures/negative-signed.apk",
+      "sha256": "b9279ea2d5023b4f8f5dbcf6cfbb29827907bb8d1740c6476c62ed262db4e9ef",
+      "size_bytes": 16811
+    },
+    "positive_apk": {
+      "class_defs": 1,
+      "classes_dex_sha256": "83c045ec4e36526452623ac9fb22eabd2ce5ecfb780e96b3d568bbe7b0b1f8c6",
+      "defined_methods": 5,
+      "dex_method_ids": 18,
+      "file": "fixtures/positive-signed.apk",
+      "sha256": "e9be0b8beeb600f32e874fcb50a3fd0ff95f3d4e57d93b65fca3ff6bb2783a49",
+      "size_bytes": 16811
+    }
+  },
+  "experiment_id": "EXP-001",
+  "fixture_repository_commit": "97bfa45094dad39634ec0f0d5cb8481bbdc81170",
+  "result_refs": {
+    "finding_core": "normalized/finding-core.json",
+    "html_report": "report/EXP-001-report.html",
+    "json_report": "report/EXP-001-report.json",
+    "negative_control": "normalized/negative-control.json",
+    "network_binding": "normalized/network-binding-evidence.json",
+    "run_summary": "normalized/run-summary.json",
+    "taint_path": "normalized/taint-path.json"
+  },
+  "schema_version": "exp001-manifest/v1",
+  "signing_identity": {
+    "certificate_sha256": "22d067aafd500ef71b7f22ad0366361319c9a6274cde5a5d210bf1f165cb233a",
+    "certificate_subject": "CN=EXP-001 Team-Owned Fixture, OU=Product Security Engineering, O=Local Test Fixtures, L=Shanghai, ST=Shanghai, C=CN",
+    "public_key_algorithm": "RSA",
+    "public_key_bits": 3072,
+    "purpose": "non-production EXP-001 fixture signing only",
+    "valid_from": "2026-07-24T14:20:31+08:00",
+    "valid_until": "2036-07-21T14:20:31+08:00"
+  },
+  "toolchain": {
+    "analysis_runtime": "OpenJDK 25.0.2",
+    "android_platform": {
+      "fixture_target_sdk": 35,
+      "path_label": "Android SDK platform android-36.1/android.jar",
+      "sha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264"
+    },
+    "build": {
+      "android_build_tools": "36.1.0",
+      "apksigner": "0.9",
+      "d8": "9.0.3-dev",
+      "jdk": "OpenJDK javac 11.0.31"
+    },
+    "configuration": {
+      "sandbox_profile_sha256": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08",
+      "source_sink_sha256": "3c2d6e93bafffb5e00f5f3d6ee9085fb74d1d3f9d2961d30b24ee93bd445bba4"
+    },
+    "fixture_source_commit": "97bfa45094dad39634ec0f0d5cb8481bbdc81170",
+    "fixture_source_repository": "fixtures/.git (local, included as bundle)",
+    "flowdroid": {
+      "artifact": "soot-infoflow-cmd-2.15.1-jar-with-dependencies.jar",
+      "checksum_source": "Maven Central published .sha256",
+      "sha256": "51dadead47a173c494c2fa4855b1e8bd3b54e702a2c4b5ed58e60153009ae218",
+      "version": "2.15.1"
+    },
+    "jadx": {
+      "role": "non-binding Java-like readable view",
+      "version": "1.5.5"
+    },
+    "soot": {
+      "distribution": "embedded in FlowDroid command fat JAR",
+      "role": "call graph, Jimple IR, IFDS/IDE data-flow substrate"
+    },
+    "stubdroid_summaries": {
+      "entry_count": 348,
+      "manifest_sha256": "862ec52e0b562a01f3885acfe783cb4bed9045de151dc06aea89708c0104fb08",
+      "source": "summariesManual/ extracted from verified FlowDroid JAR"
+    }
+  }
+}

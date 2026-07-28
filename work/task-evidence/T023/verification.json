@@ -1,0 +1,28 @@
+{
+  "task": "T023",
+  "timestamp": "2026-07-27T08:07:13Z",
+  "command": "make test-unit TEST=UT-004 EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "expected_failure_marker": "EXPECTED_ASSERTION_FAILURE:UT-004",
+    "red_phase": true,
+    "negative_oracles": [
+      "missing identity",
+      "asset digest mismatch",
+      "capability producer mismatch",
+      "mutable image tag",
+      "implicit host tool",
+      "outside-root identity"
+    ],
+    "fixture_count": 10,
+    "fixture_aggregate_sha256": "b5470e51f545c8d3af5eb5668ac0edea21e70078b4083ccf6aed8947bc7f964d"
+  },
+  "artifacts": {
+    "internal/gate/profile.go": "sha256:13ff16b049b5062c5053adb4a7224f8b0a58b8f2fbddba5787658fdf305dcc7b",
+    "internal/gate/profile_test.go": "sha256:39d9732a432fa744c45b0a92c92ab78ef8d659b6f7ef8bb26f16fad22894c5ec"
+  }
+}

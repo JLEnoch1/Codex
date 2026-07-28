@@ -1,0 +1,17 @@
+{
+  "schema_version": "scan-summary/v1",
+  "scan_id": "scan:12345678",
+  "artifact_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "profile_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "terminal_state": "INCOMPLETE",
+  "finding_count": null,
+  "failure_class": "ANALYSIS",
+  "reason_code": "ANALYSIS_FATAL_OUTPUT",
+  "degradations": [],
+  "exit_code": 4,
+  "minimum_output_refs": [
+    "scan-summary.json",
+    "reports/report.json",
+    "reports/report.html"
+  ]
+}

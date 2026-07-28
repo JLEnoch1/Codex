@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=EXP-001 Team-Owned Fixture, OU=Product Security Engineering, O=Local Test Fixtures, L=Shanghai, ST=Shanghai, C=CN
+Signer #1 certificate SHA-256 digest: 22d067aafd500ef71b7f22ad0366361319c9a6274cde5a5d210bf1f165cb233a
+Signer #1 certificate SHA-1 digest: da17034783729e88d5c6a64d66ff6a6fc1c4d5e7
+Signer #1 certificate MD5 digest: 06c25e2c02558a1aeeb316c3ff38017a
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: c599269dad0b95299c7df000b794bddadd69b1826dbc42de3374b615e67d2961
+Signer #1 public key SHA-1 digest: 3660a109457852d3cec30841ac12d21025312d48
+Signer #1 public key MD5 digest: 8ac73c6b993dbe8288bfa12da6a1976a

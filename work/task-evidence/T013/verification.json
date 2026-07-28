@@ -1,0 +1,34 @@
+{
+  "task": "T013",
+  "timestamp": "2026-07-27T07:37:39Z",
+  "command": "make test-contract TEST=CT-015-019 EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "test": "TestCT015019ViewOutputContracts",
+    "observed_marker": "EXPECTED_ASSERTION_FAILURE:CT-015-019",
+    "expected_red_assertion": "T015 local Draft 2020-12 registry is pending",
+    "contracts": [
+      "DC-015",
+      "DC-016",
+      "DC-017",
+      "DC-018",
+      "DC-019"
+    ],
+    "mandatory_negative_oracles": [
+      "renderer claims authority",
+      "report reference traverses outside bundle",
+      "UNSUPPORTED carries Finding count 0",
+      "INCOMPLETE carries Finding count 0",
+      "bundle file traverses outside root",
+      "pre-scan rejection carries scan ID"
+    ]
+  },
+  "artifacts": {
+    "tests/contract/view_output_contracts_test.go": "sha256:e75d5e402a2975f4da6ce9ebe6e801f228f1c01de27d52fdc93c6b9ca44b3511",
+    "testdata/contracts/DC-015-019": "sha256:e3bca7987786d87df9505242de39338956d8c0db2fb8cf656c39d92aa63e4d61"
+  }
+}

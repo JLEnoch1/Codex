@@ -1,0 +1,13 @@
+[
+  {"name":"CT-015 valid non-authoritative view","contract":"DC-015","fixture":"code-view.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-015 authoritative renderer output","contract":"DC-015","fixture":"code-view.valid.json","mutation":"authoritative-view","expected_code":"RENDER_READABLE_VIEW_FAILED"},
+  {"name":"CT-016 valid remediation report","contract":"DC-016","fixture":"report.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-016 unsafe evidence reference","contract":"DC-016","fixture":"report.valid.json","mutation":"broken-report-ref","expected_code":"INTERNAL_REPORT_INVALID"},
+  {"name":"CT-017 valid incomplete summary","contract":"DC-017","fixture":"scan-summary.incomplete-valid.json","mutation":"","want_valid":true},
+  {"name":"CT-017 unsupported count zero","contract":"DC-017","fixture":"scan-summary.incomplete-valid.json","mutation":"unsupported-count-zero","expected_code":"INTERNAL_REPORT_INVALID"},
+  {"name":"CT-017 incomplete count zero","contract":"DC-017","fixture":"scan-summary.incomplete-valid.json","mutation":"incomplete-count-zero","expected_code":"INTERNAL_REPORT_INVALID"},
+  {"name":"CT-018 valid committed bundle","contract":"DC-018","fixture":"bundle-manifest.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-018 unsafe bundle traversal","contract":"DC-018","fixture":"bundle-manifest.valid.json","mutation":"unsafe-bundle-path","expected_code":"INTERNAL_PUBLICATION_FAILED"},
+  {"name":"CT-019 valid pre-scan event","contract":"DC-019","fixture":"cli-event.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-019 rejection carries scan ID","contract":"DC-019","fixture":"cli-event.valid.json","mutation":"rejection-with-scan-id","expected_code":"INTERNAL_EVENT_INVALID"}
+]

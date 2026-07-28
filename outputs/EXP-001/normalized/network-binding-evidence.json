@@ -1,0 +1,48 @@
+{
+  "allowed_domains": [],
+  "artifact_sha256": "e9be0b8beeb600f32e874fcb50a3fd0ff95f3d4e57d93b65fca3ff6bb2783a49",
+  "binding": "The URL literal creates the HttpURLConnection whose output stream receiver is used by the tainted write in the same method.",
+  "dex_anchors": [
+    {
+      "dex_file_offset": "0x000338",
+      "method_code_unit_offset": "0x0004",
+      "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->transmit(Ljava/lang/String;)V",
+      "role": "endpoint_literal",
+      "source_debug_line": 45
+    },
+    {
+      "dex_file_offset": "0x00033c",
+      "method_code_unit_offset": "0x0006",
+      "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->transmit(Ljava/lang/String;)V",
+      "role": "url_constructor",
+      "source_debug_line": 45
+    },
+    {
+      "dex_file_offset": "0x000342",
+      "method_code_unit_offset": "0x0009",
+      "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->transmit(Ljava/lang/String;)V",
+      "role": "open_connection",
+      "source_debug_line": 45
+    },
+    {
+      "dex_file_offset": "0x00036c",
+      "method_code_unit_offset": "0x001e",
+      "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->transmit(Ljava/lang/String;)V",
+      "role": "obtain_network_output_stream",
+      "source_debug_line": 49
+    },
+    {
+      "dex_file_offset": "0x000374",
+      "method_code_unit_offset": "0x0022",
+      "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->transmit(Ljava/lang/String;)V",
+      "role": "network_write",
+      "source_debug_line": 50
+    }
+  ],
+  "endpoint": "https://collector.invalid/upload",
+  "endpoint_allowed": false,
+  "evidence_id": "ev:2e1e64ec212e26df54242157cc4ad3c57a9f0701af1f263aa7ec01d2637bf8ce",
+  "mapping_confidence": "EXACT_INSTRUCTION",
+  "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->transmit(Ljava/lang/String;)V",
+  "schema_version": "network-binding-evidence/v1"
+}

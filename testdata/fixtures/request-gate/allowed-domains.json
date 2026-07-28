@@ -1,0 +1,8 @@
+{
+  "schema_version": "allowed-domains/v1",
+  "domains": [
+    "allowed.example"
+  ],
+  "explicit_empty": false,
+  "source_sha256": "sha256:1b158f0d1d33b90129028c6ea717093b5d544f276e82370fedfb07b9b4f1a4d6"
+}

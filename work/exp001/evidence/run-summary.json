@@ -1,0 +1,271 @@
+{
+  "determinism": {
+    "negative_semantic_identical": true,
+    "negative_semantic_sha256": "14e0fdd61f42a707d1b8b61fb0a5693a04addf06f4759841195ecd75302761c1",
+    "positive_raw_xml_byte_identical": false,
+    "positive_raw_xml_unique_hashes": [
+      "3185008ca363f3cc40ed40ebc5d8c4906b44dace7ee053f428fcad3e75db52c2",
+      "a345ccbb506c42fc7121a7c96a6957d57666fce0dd4f9e099fcca2c6d39cdd20"
+    ],
+    "positive_semantic_identical": true,
+    "positive_semantic_sha256": "fe5e515fbe20413c406f1287ece93ae6981781a8ff8a526c6437b47c25e3f10c",
+    "raw_difference_explanation": "The path is identical. FlowDroid embeds runtime MaxMemoryConsumption in XML, so telemetry is excluded from Finding Core identity."
+  },
+  "execution_boundary": {
+    "concurrency": 1,
+    "deployment": "single-tenant local",
+    "java_max_heap_bytes": 8589934592,
+    "max_threads": 4,
+    "network": "deny network* via macOS sandbox-exec",
+    "phase_timeouts_seconds": 600
+  },
+  "experiment_id": "EXP-001",
+  "formal_run_count": 6,
+  "runs": {
+    "negative": [
+      {
+        "analysis_status": "complete",
+        "console_sha256": "70c6401a2fd37abbc3cd13dd53130a5c4ba7df9d8994e1461bc441ae94bb39a7",
+        "engine_performance": {
+          "MaxMemoryConsumption": null,
+          "SinkCount": 0,
+          "SourceCount": 0,
+          "TotalRuntimeSeconds": 1
+        },
+        "metadata": {
+          "end_utc": "2026-07-24T06:30:52Z",
+          "engine_result_artifact": "not_emitted_for_zero_results",
+          "fixture": "negative",
+          "flowdroid": "2.15.1",
+          "java": "/usr/bin/java -Xmx8g",
+          "max_threads": "4",
+          "network_policy": "deny network* (macOS sandbox-exec)",
+          "phase_timeouts_seconds": "600",
+          "process_exit_code": "0",
+          "run_number": "1",
+          "start_utc": "2026-07-24T06:30:51Z",
+          "wall_clock_seconds": "1"
+        },
+        "metadata_sha256": "91b74c6404431e5441f9d1917a97763d0761b817f60d689470325db3e27018b5",
+        "os_process_metrics": {
+          "maximum_resident_set_bytes": 257179648,
+          "peak_memory_footprint_bytes": 221154368,
+          "real_seconds": 1.01,
+          "system_cpu_seconds": 0.13,
+          "user_cpu_seconds": 2.32
+        },
+        "result_artifact": {
+          "path": null,
+          "present": false,
+          "reason": "FlowDroid 2.15.1 emits no XML for zero results"
+        },
+        "result_count": 0,
+        "run_id": "exp001-negative-1",
+        "semantic_sha256": "14e0fdd61f42a707d1b8b61fb0a5693a04addf06f4759841195ecd75302761c1"
+      },
+      {
+        "analysis_status": "complete",
+        "console_sha256": "78383b34212a1dae90d9670be9302531537806054d9ff91bf9aa567c866dc33e",
+        "engine_performance": {
+          "MaxMemoryConsumption": null,
+          "SinkCount": 0,
+          "SourceCount": 0,
+          "TotalRuntimeSeconds": 1
+        },
+        "metadata": {
+          "end_utc": "2026-07-24T06:30:53Z",
+          "engine_result_artifact": "not_emitted_for_zero_results",
+          "fixture": "negative",
+          "flowdroid": "2.15.1",
+          "java": "/usr/bin/java -Xmx8g",
+          "max_threads": "4",
+          "network_policy": "deny network* (macOS sandbox-exec)",
+          "phase_timeouts_seconds": "600",
+          "process_exit_code": "0",
+          "run_number": "2",
+          "start_utc": "2026-07-24T06:30:52Z",
+          "wall_clock_seconds": "1"
+        },
+        "metadata_sha256": "b3c65b3f562914f52531ee23e111382cc92eb36f8d122284d05af60ca41e3b0e",
+        "os_process_metrics": {
+          "maximum_resident_set_bytes": 257900544,
+          "peak_memory_footprint_bytes": 222678016,
+          "real_seconds": 0.93,
+          "system_cpu_seconds": 0.1,
+          "user_cpu_seconds": 2.15
+        },
+        "result_artifact": {
+          "path": null,
+          "present": false,
+          "reason": "FlowDroid 2.15.1 emits no XML for zero results"
+        },
+        "result_count": 0,
+        "run_id": "exp001-negative-2",
+        "semantic_sha256": "14e0fdd61f42a707d1b8b61fb0a5693a04addf06f4759841195ecd75302761c1"
+      },
+      {
+        "analysis_status": "complete",
+        "console_sha256": "9cf96c95cff4b626c46c6eca3c309746f7a2f70f0aeac94a4415824240cd3a30",
+        "engine_performance": {
+          "MaxMemoryConsumption": null,
+          "SinkCount": 0,
+          "SourceCount": 0,
+          "TotalRuntimeSeconds": 1
+        },
+        "metadata": {
+          "end_utc": "2026-07-24T06:30:54Z",
+          "engine_result_artifact": "not_emitted_for_zero_results",
+          "fixture": "negative",
+          "flowdroid": "2.15.1",
+          "java": "/usr/bin/java -Xmx8g",
+          "max_threads": "4",
+          "network_policy": "deny network* (macOS sandbox-exec)",
+          "phase_timeouts_seconds": "600",
+          "process_exit_code": "0",
+          "run_number": "3",
+          "start_utc": "2026-07-24T06:30:53Z",
+          "wall_clock_seconds": "1"
+        },
+        "metadata_sha256": "1fcabcd08f7c8940a401126539ad6077d3f25d4ad0039478b1c0b855f4bc9cb4",
+        "os_process_metrics": {
+          "maximum_resident_set_bytes": 251609088,
+          "peak_memory_footprint_bytes": 216239232,
+          "real_seconds": 0.96,
+          "system_cpu_seconds": 0.11,
+          "user_cpu_seconds": 2.2
+        },
+        "result_artifact": {
+          "path": null,
+          "present": false,
+          "reason": "FlowDroid 2.15.1 emits no XML for zero results"
+        },
+        "result_count": 0,
+        "run_id": "exp001-negative-3",
+        "semantic_sha256": "14e0fdd61f42a707d1b8b61fb0a5693a04addf06f4759841195ecd75302761c1"
+      }
+    ],
+    "positive": [
+      {
+        "analysis_status": "complete",
+        "console_sha256": "103d6701fa32dbad0b9a7f3a2544e33244e52bc76e671e5febc0374f4747d615",
+        "engine_performance": {
+          "MaxMemoryConsumption": 100,
+          "SinkCount": 1,
+          "SourceCount": 1,
+          "TotalRuntimeSeconds": 1
+        },
+        "metadata": {
+          "end_utc": "2026-07-24T06:30:49Z",
+          "engine_result_artifact": "xml_emitted",
+          "fixture": "positive",
+          "flowdroid": "2.15.1",
+          "java": "/usr/bin/java -Xmx8g",
+          "max_threads": "4",
+          "network_policy": "deny network* (macOS sandbox-exec)",
+          "phase_timeouts_seconds": "600",
+          "process_exit_code": "0",
+          "run_number": "1",
+          "start_utc": "2026-07-24T06:30:47Z",
+          "wall_clock_seconds": "2"
+        },
+        "metadata_sha256": "e2282a7a45e0fab31853f7545faa95c2aa6ff6da3f6ebdc3184bc973f2c045a2",
+        "os_process_metrics": {
+          "maximum_resident_set_bytes": 252461056,
+          "peak_memory_footprint_bytes": 217795648,
+          "real_seconds": 1.12,
+          "system_cpu_seconds": 0.15,
+          "user_cpu_seconds": 2.34
+        },
+        "result_artifact": {
+          "path": "raw/flowdroid/positive/run-1/result.xml",
+          "present": true,
+          "sha256": "a345ccbb506c42fc7121a7c96a6957d57666fce0dd4f9e099fcca2c6d39cdd20"
+        },
+        "result_count": 1,
+        "run_id": "exp001-positive-1",
+        "semantic_sha256": "fe5e515fbe20413c406f1287ece93ae6981781a8ff8a526c6437b47c25e3f10c"
+      },
+      {
+        "analysis_status": "complete",
+        "console_sha256": "e237f1a6b9d6389efcd74b670a50641f670e08163ce31d89343e97e382f629e3",
+        "engine_performance": {
+          "MaxMemoryConsumption": 100,
+          "SinkCount": 1,
+          "SourceCount": 1,
+          "TotalRuntimeSeconds": 1
+        },
+        "metadata": {
+          "end_utc": "2026-07-24T06:30:50Z",
+          "engine_result_artifact": "xml_emitted",
+          "fixture": "positive",
+          "flowdroid": "2.15.1",
+          "java": "/usr/bin/java -Xmx8g",
+          "max_threads": "4",
+          "network_policy": "deny network* (macOS sandbox-exec)",
+          "phase_timeouts_seconds": "600",
+          "process_exit_code": "0",
+          "run_number": "2",
+          "start_utc": "2026-07-24T06:30:49Z",
+          "wall_clock_seconds": "1"
+        },
+        "metadata_sha256": "8601460f9a504e87b055fab3f4c454a018e9667ea8cccdfd49fd3d5a0dd5531a",
+        "os_process_metrics": {
+          "maximum_resident_set_bytes": 254132224,
+          "peak_memory_footprint_bytes": 220875904,
+          "real_seconds": 1.16,
+          "system_cpu_seconds": 0.15,
+          "user_cpu_seconds": 2.31
+        },
+        "result_artifact": {
+          "path": "raw/flowdroid/positive/run-2/result.xml",
+          "present": true,
+          "sha256": "a345ccbb506c42fc7121a7c96a6957d57666fce0dd4f9e099fcca2c6d39cdd20"
+        },
+        "result_count": 1,
+        "run_id": "exp001-positive-2",
+        "semantic_sha256": "fe5e515fbe20413c406f1287ece93ae6981781a8ff8a526c6437b47c25e3f10c"
+      },
+      {
+        "analysis_status": "complete",
+        "console_sha256": "977bfbb2945abef10a4656ed7fb055ef032d3c37ff50b23d94900ffde6452471",
+        "engine_performance": {
+          "MaxMemoryConsumption": 102,
+          "SinkCount": 1,
+          "SourceCount": 1,
+          "TotalRuntimeSeconds": 1
+        },
+        "metadata": {
+          "end_utc": "2026-07-24T06:30:51Z",
+          "engine_result_artifact": "xml_emitted",
+          "fixture": "positive",
+          "flowdroid": "2.15.1",
+          "java": "/usr/bin/java -Xmx8g",
+          "max_threads": "4",
+          "network_policy": "deny network* (macOS sandbox-exec)",
+          "phase_timeouts_seconds": "600",
+          "process_exit_code": "0",
+          "run_number": "3",
+          "start_utc": "2026-07-24T06:30:50Z",
+          "wall_clock_seconds": "1"
+        },
+        "metadata_sha256": "0d81fc9a2387afaee6c6da8d30db0800298e5ae62aa3a1ad3ce97869fb6fae64",
+        "os_process_metrics": {
+          "maximum_resident_set_bytes": 255033344,
+          "peak_memory_footprint_bytes": 222464896,
+          "real_seconds": 0.98,
+          "system_cpu_seconds": 0.12,
+          "user_cpu_seconds": 2.17
+        },
+        "result_artifact": {
+          "path": "raw/flowdroid/positive/run-3/result.xml",
+          "present": true,
+          "sha256": "3185008ca363f3cc40ed40ebc5d8c4906b44dace7ee053f428fcad3e75db52c2"
+        },
+        "result_count": 1,
+        "run_id": "exp001-positive-3",
+        "semantic_sha256": "fe5e515fbe20413c406f1287ece93ae6981781a8ff8a526c6437b47c25e3f10c"
+      }
+    ]
+  },
+  "schema_version": "exp001-run-summary/v1"
+}

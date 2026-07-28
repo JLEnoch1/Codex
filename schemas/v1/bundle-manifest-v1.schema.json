@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:bundle-manifest:v1",
+  "title": "bundle-manifest/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "bundle_id", "scan_id", "artifact_sha256", "profile_sha256", "scan_summary_sha256", "files", "created_at", "commit_state"],
+  "properties": {
+    "schema_version": {"const": "bundle-manifest/v1"},
+    "bundle_id": {"type": "string", "pattern": "^bundle:[0-9a-f]{64}$"},
+    "scan_id": {"type": "string", "pattern": "^scan:[a-z0-9-]{8,128}$"},
+    "artifact_sha256": {"$ref": "#/$defs/digest"},
+    "profile_sha256": {"$ref": "#/$defs/digest"},
+    "scan_summary_sha256": {"$ref": "#/$defs/digest"},
+    "files": {"type": "array", "minItems": 1, "maxItems": 4096, "items": {"type": "object", "additionalProperties": false, "required": ["path", "kind", "size_bytes", "sha256"], "properties": {"path": {"$ref": "#/$defs/path"}, "kind": {"const": "REGULAR"}, "size_bytes": {"type": "integer", "minimum": 0, "maximum": 10737418240}, "sha256": {"$ref": "#/$defs/digest"}}}},
+    "created_at": {"type": "string", "format": "date-time"},
+    "commit_state": {"const": "COMMITTED"}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "path": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[^\\u0000]+$"}
+  }
+}

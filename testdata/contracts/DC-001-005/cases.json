@@ -1,0 +1,22 @@
+[
+  {"name":"CT-001 valid","contract":"DC-001","fixture":"scan-request.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-001 missing required","contract":"DC-001","fixture":"scan-request.valid.json","mutation":"missing-required","expected_code":"INPUT_REQUEST_INVALID"},
+  {"name":"CT-001 unknown major","contract":"DC-001","fixture":"scan-request.valid.json","mutation":"unknown-major","expected_code":"INPUT_REQUEST_INVALID"},
+  {"name":"CT-001 bound","contract":"DC-001","fixture":"scan-request.valid.json","mutation":"bound","expected_code":"INPUT_REQUEST_INVALID"},
+  {"name":"CT-002 valid","contract":"DC-002","fixture":"authorization.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-002 missing required","contract":"DC-002","fixture":"authorization.valid.json","mutation":"missing-required","expected_code":"AUTH_REQUIRED"},
+  {"name":"CT-002 unknown major","contract":"DC-002","fixture":"authorization.valid.json","mutation":"unknown-major","expected_code":"AUTH_REQUIRED"},
+  {"name":"CT-002 bound","contract":"DC-002","fixture":"authorization.valid.json","mutation":"bound","expected_code":"AUTH_REQUIRED"},
+  {"name":"CT-003 valid","contract":"DC-003","fixture":"allowed-domains.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-003 missing required","contract":"DC-003","fixture":"allowed-domains.valid.json","mutation":"missing-required","expected_code":"INPUT_ALLOWLIST_REQUIRED"},
+  {"name":"CT-003 unknown major","contract":"DC-003","fixture":"allowed-domains.valid.json","mutation":"unknown-major","expected_code":"INPUT_ALLOWLIST_REQUIRED"},
+  {"name":"CT-003 bound","contract":"DC-003","fixture":"allowed-domains.valid.json","mutation":"bound","expected_code":"INPUT_ALLOWLIST_REQUIRED"},
+  {"name":"CT-004 valid","contract":"DC-004","fixture":"artifact-manifest.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-004 missing required","contract":"DC-004","fixture":"artifact-manifest.valid.json","mutation":"missing-required","expected_code":"INPUT_APK_INVALID"},
+  {"name":"CT-004 unknown major","contract":"DC-004","fixture":"artifact-manifest.valid.json","mutation":"unknown-major","expected_code":"INPUT_APK_INVALID"},
+  {"name":"CT-004 bound","contract":"DC-004","fixture":"artifact-manifest.valid.json","mutation":"bound","expected_code":"INPUT_APK_INVALID"},
+  {"name":"CT-005 valid","contract":"DC-005","fixture":"authorization-receipt.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-005 missing required","contract":"DC-005","fixture":"authorization-receipt.valid.json","mutation":"missing-required","expected_code":"INTERNAL_AUTH_RECEIPT_INVALID"},
+  {"name":"CT-005 unknown major","contract":"DC-005","fixture":"authorization-receipt.valid.json","mutation":"unknown-major","expected_code":"INTERNAL_CONTRACT_UNSUPPORTED"},
+  {"name":"CT-005 bound","contract":"DC-005","fixture":"authorization-receipt.valid.json","mutation":"bound","expected_code":"INTERNAL_AUTH_RECEIPT_INVALID"}
+]

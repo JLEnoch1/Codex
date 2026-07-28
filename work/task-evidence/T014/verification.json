@@ -1,0 +1,34 @@
+{
+  "task": "T014",
+  "timestamp": "2026-07-27T07:40:02Z",
+  "command": "make test-unit TEST=UT-001",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "tests": [
+      "TestUT001CanonicalIdentityVectors",
+      "TestUT001StrictJSONBoundsAndTrailingData"
+    ],
+    "strict_rejections": [
+      "document over 16 MiB",
+      "nesting over 32",
+      "object over 256 properties",
+      "array over 20000 elements",
+      "string over 1 MiB",
+      "duplicate object key",
+      "integer outside IEEE-754 safe range",
+      "invalid UTF-8 or unpaired surrogate",
+      "trailing JSON document"
+    ],
+    "normalization": "strict parse precedes RFC 8785 transformation, preventing malformed input from changing meaning"
+  },
+  "artifacts": {
+    "internal/contracts/strictjson.go": "sha256:6b9a28b0424c8844f8cee2acb4ff42ca2c2ef13f7267e4581d6d6cc222d4ada9",
+    "internal/contracts/strictjson_test.go": "sha256:eaa8a144d87bcf8a67d4d74bd437f5df545ee0cd2b3387cc4799f6d43cae0503",
+    "internal/contracts/canonical.go": "sha256:22c8bd68c17cb3b2401f9ae6bb8fc08a00181f2f978391ed0e2f600e1bc3783d",
+    "internal/contracts/canonical_test.go": "sha256:383730d75df2419597400fbcf99d0808a459e271780e0698d0bbf2306f155de0"
+  }
+}

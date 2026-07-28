@@ -1,0 +1,25 @@
+{
+  "schema_version": "taint-path/v1",
+  "path_id": "tp:1111111111111111111111111111111111111111111111111111111111111111",
+  "artifact_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_anchor_id": "anchor:2222222222222222222222222222222222222222222222222222222222222222",
+  "nodes": [
+    {
+      "ordinal": 0,
+      "kind": "SOURCE",
+      "anchor_id": "anchor:2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "ordinal": 1,
+      "kind": "SINK",
+      "anchor_id": "anchor:3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  ],
+  "sink_anchor_id": "anchor:3333333333333333333333333333333333333333333333333333333333333333",
+  "complete": true,
+  "producer": {
+    "name": "deterministic-decision-kernel",
+    "version": "1.0.0",
+    "sha256": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+  }
+}

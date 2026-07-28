@@ -1,0 +1,29 @@
+{
+  "task": "T008",
+  "timestamp": "2026-07-27T07:27:35Z",
+  "command": "make test-unit TEST=UT-005 EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "tests": [
+      "TestUT005RequestAndAcceptedScanOutcomeMatrices",
+      "TestUT005StableReasonTransitionMatrix"
+    ],
+    "observed_marker": "EXPECTED_ASSERTION_FAILURE:UT-005",
+    "expected_red_assertion": "T018 request and accepted-scan constructors are not implemented",
+    "covered_invariants": [
+      "request rejection remains outside accepted-scan state",
+      "exact terminal state/finding count/exit matrix",
+      "zero-target completion proof is mandatory",
+      "unsupported and incomplete counts are null",
+      "rejection, support, environment, analysis, and publication reasons have stable transitions"
+    ]
+  },
+  "artifacts": {
+    "internal/coordinator/state.go": "sha256:8e7fac7b3bc3a4d18d80c3480807a9b7dadd0959b09195415bfe559ed5a41eae",
+    "internal/coordinator/state_test.go": "sha256:063a15dc0cbfcb468d546c982711e5639817c8f56396c86d46d836c3b510f6cc"
+  }
+}

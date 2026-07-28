@@ -1,0 +1,12 @@
+[
+  {"name":"CT-010 valid complete path","contract":"DC-010","fixture":"taint-path.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-010 partial path","contract":"DC-010","fixture":"taint-path.valid.json","mutation":"partial-path","expected_code":"EVIDENCE_REF_INVALID"},
+  {"name":"CT-011 valid exact DEX anchor","contract":"DC-011","fixture":"dex-anchor.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-011 display-only anchor","contract":"DC-011","fixture":"dex-anchor.valid.json","mutation":"display-only-anchor","expected_code":"EVIDENCE_ANCHOR_UNRESOLVED"},
+  {"name":"CT-012 valid network binding","contract":"DC-012","fixture":"network-binding.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-012 incomplete stream binding","contract":"DC-012","fixture":"network-binding.valid.json","mutation":"incomplete-binding","expected_code":"EVIDENCE_NETWORK_BINDING_INCOMPLETE"},
+  {"name":"CT-013 valid kernel finding","contract":"DC-013","fixture":"finding-core.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-013 non-kernel producer","contract":"DC-013","fixture":"finding-core.valid.json","mutation":"renderer-producer","expected_code":"EVIDENCE_REF_INVALID"},
+  {"name":"CT-014 valid explicit empty","contract":"DC-014","fixture":"explicit-empty.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-014 unsupported disguised as empty","contract":"DC-014","fixture":"explicit-empty.valid.json","mutation":"unsupported-as-empty","expected_code":"ANALYZER_RESULT_MISSING"}
+]

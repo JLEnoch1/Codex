@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:finding-core:v1",
+  "title": "finding-core/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "finding_id", "artifact_sha256", "rule_id", "rule_sha256", "policy_sha256", "evidence_level", "confidence", "verdict", "coverage", "path_ref", "anchor_refs", "network_binding_ref", "limitations", "producer"],
+  "properties": {
+    "schema_version": {"const": "finding-core/v1"},
+    "finding_id": {"type": "string", "pattern": "^finding:[0-9a-f]{64}$"},
+    "artifact_sha256": {"$ref": "#/$defs/digest"},
+    "rule_id": {"const": "ANDROID-DEVICE-ID-UNAPPROVED-NETWORK-001"},
+    "rule_sha256": {"$ref": "#/$defs/digest"},
+    "policy_sha256": {"$ref": "#/$defs/digest"},
+    "evidence_level": {"const": "E3"},
+    "confidence": {"const": "DETERMINISTIC"},
+    "verdict": {"const": "TARGET_PATH_FOUND"},
+    "coverage": {"const": "FIXED_RULE_COMPLETE"},
+    "path_ref": {"$ref": "#/$defs/path"},
+    "anchor_refs": {"type": "array", "minItems": 2, "maxItems": 20000, "uniqueItems": true, "items": {"$ref": "#/$defs/path"}},
+    "network_binding_ref": {"$ref": "#/$defs/path"},
+    "limitations": {"type": "array", "minItems": 1, "maxItems": 64, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 1024}},
+    "producer": {"type": "object", "additionalProperties": false, "required": ["name", "version", "sha256"], "properties": {"name": {"const": "deterministic-decision-kernel"}, "version": {"type": "string", "minLength": 1, "maxLength": 128}, "sha256": {"$ref": "#/$defs/digest"}}}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "path": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[^\\u0000]+$"}
+  }
+}

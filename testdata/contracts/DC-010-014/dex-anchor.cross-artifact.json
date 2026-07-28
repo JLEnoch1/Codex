@@ -1,0 +1,10 @@
+{
+  "schema_version": "dex-anchor/v1",
+  "anchor_id": "anchor:3333333333333333333333333333333333333333333333333333333333333333",
+  "artifact_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "dex_sha256": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+  "method_descriptor": "Lexample/Network;->send(Ljava/lang/String;)V",
+  "file_offset": 256,
+  "code_unit_offset": 16,
+  "confidence": "EXACT_INSTRUCTION"
+}

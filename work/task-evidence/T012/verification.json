@@ -1,0 +1,35 @@
+{
+  "task": "T012",
+  "timestamp": "2026-07-27T07:36:06Z",
+  "command": "make test-contract TEST=CT-010-014 EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "test": "TestCT010014EvidenceDecisionContracts",
+    "observed_marker": "EXPECTED_ASSERTION_FAILURE:CT-010-014",
+    "expected_red_assertion": "T015 local registry and cross-contract evidence resolver are pending",
+    "contracts": [
+      "DC-010",
+      "DC-011",
+      "DC-012",
+      "DC-013",
+      "DC-014"
+    ],
+    "mandatory_negative_oracles": [
+      "partial path",
+      "cross-artifact anchor set",
+      "display-only anchor",
+      "incomplete network binding",
+      "non-kernel Finding producer",
+      "unsupported outcome disguised as explicit empty"
+    ]
+  },
+  "artifacts": {
+    "internal/contracts/evidence_set.go": "sha256:12f8da448840da02807d4c98ca4b58439678d607aeb8f3957fb7706ab5655190",
+    "tests/contract/evidence_decision_contracts_test.go": "sha256:5824ae9197d6fc10f784d3be10586c339417ce85bf31976ae6660e7d75f0da74",
+    "testdata/contracts/DC-010-014": "sha256:c203dd20026b1aeeaa3fc40e0db67c66a53c84e493d2480315e6b9cbf896b177"
+  }
+}

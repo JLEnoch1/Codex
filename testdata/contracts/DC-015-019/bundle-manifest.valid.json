@@ -1,0 +1,18 @@
+{
+  "schema_version": "bundle-manifest/v1",
+  "bundle_id": "bundle:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "scan_id": "scan:12345678",
+  "artifact_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "profile_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "scan_summary_sha256": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "files": [
+    {
+      "path": "scan-summary.json",
+      "kind": "REGULAR",
+      "size_bytes": 512,
+      "sha256": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  ],
+  "created_at": "2026-07-27T00:00:00Z",
+  "commit_state": "COMMITTED"
+}

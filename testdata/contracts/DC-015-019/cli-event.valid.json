@@ -1,0 +1,11 @@
+{
+  "schema_version": "cli-event/v1",
+  "event": "request_received",
+  "request_id": "req:12345678",
+  "scan_id": null,
+  "phase": "REQUEST",
+  "timestamp": "2026-07-27T00:00:00Z",
+  "sequence": 0,
+  "state": null,
+  "reason_code": null
+}

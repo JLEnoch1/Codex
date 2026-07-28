@@ -1,0 +1,35 @@
+{
+  "task": "T027",
+  "timestamp": "2026-07-27T08:17:11Z",
+  "command": "make test-unit test-integration test-e2e TEST=request-gate EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "status": "expected_failure_observed",
+    "markers": [
+      "EXPECTED_ASSERTION_FAILURE:request-gate: request authorization, allowlist, streaming identity, and output gates are not implemented",
+      "EXPECTED_ASSERTION_FAILURE:request-gate: IT-001 real CLI request gate is not implemented",
+      "EXPECTED_ASSERTION_FAILURE:request-gate: E2E-003 through E2E-006 and SC-001 are not wired to the real CLI"
+    ]
+  },
+  "oracles": {
+    "UT-002": "time, scope, artifact binding, no scan/analysis/Finding",
+    "UT-003": "missing versus purported-empty versus explicit-empty allowlist",
+    "IT-001": "stable exit 2 reasons and no worker operation",
+    "E2E-003-006": "authorization, allowlist, and output behavior",
+    "SC-001": "otherwise-valid out-of-scope authorization rejection",
+    "output_forms": [
+      "absent accepted",
+      "existing empty accepted",
+      "non-empty rejected without mutation"
+    ]
+  },
+  "artifacts": {
+    "internal/gate/authorization_test.go": "sha256:0723c743036611c5b63a5d233e7392dbda12b9eda9cebf8914dac1be5eb52a0d",
+    "tests/integration/cli_gate_test.go": "sha256:683bf0df03379b26ebff18c48237266495ea45bbc6a12012b3d1b410c9ca5c8f",
+    "tests/e2e/request_rejection_test.go": "sha256:0ba9b5f6a284d9b3e4aeb73e0e6990690f2a53eed6255849ef8345009da7a6ed"
+  }
+}

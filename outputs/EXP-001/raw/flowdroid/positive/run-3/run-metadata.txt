@@ -1,0 +1,12 @@
+fixture=positive
+run_number=3
+start_utc=2026-07-24T06:30:50Z
+end_utc=2026-07-24T06:30:51Z
+wall_clock_seconds=1
+process_exit_code=0
+network_policy=deny network* (macOS sandbox-exec)
+java=/usr/bin/java -Xmx8g
+flowdroid=2.15.1
+max_threads=4
+phase_timeouts_seconds=600
+engine_result_artifact=xml_emitted

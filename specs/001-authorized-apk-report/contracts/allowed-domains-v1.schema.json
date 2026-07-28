@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:allowed-domains:v1",
+  "title": "allowed-domains/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "domains", "explicit_empty", "source_sha256"],
+  "properties": {
+    "schema_version": {"const": "allowed-domains/v1"},
+    "domains": {"type": "array", "maxItems": 1024, "uniqueItems": true, "items": {"type": "string", "maxLength": 253, "pattern": "^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?:\\.(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?))*$"}},
+    "explicit_empty": {"type": "boolean"},
+    "source_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  },
+  "allOf": [{"if": {"properties": {"domains": {"maxItems": 0}}}, "then": {"properties": {"explicit_empty": {"const": true}}}}]
+}

@@ -1,0 +1,28 @@
+{
+  "task": "T007",
+  "timestamp": "2026-07-27T07:25:48Z",
+  "command": "make test-operational TEST=OPT-005 EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "test": "TestOPT005DevelopmentEvidenceIsCompleteRedactedAndOrdered",
+    "observed_marker": "EXPECTED_ASSERTION_FAILURE:OPT-005",
+    "expected_red_assertion": "the T019 recorder placeholder omits command, result, and build identity",
+    "covered_invariants": [
+      "command/result/build identity completeness",
+      "monotonic event sequence",
+      "credential and raw APK byte redaction",
+      "safe artifact identity preservation"
+    ]
+  },
+  "artifacts": {
+    "work/task-evidence/README.md": "sha256:12679be2aa1264b3aa093db3dc319d3c520b786639dcc0a79389a41b17ac63ad",
+    "internal/audit/events.go": "sha256:d56b379c89b5fe2a5d917772e97e437fbf145947080fa04efb4f05a48eca2d98",
+    "internal/audit/events_test.go": "sha256:1d819cc57a2eee6023768ad6477d587f582e3d50d780954d0a3b37192526b675",
+    "scripts/run-go-tests.sh": "sha256:14adf473ee3f0ca99b72d32f579e3b18178db0daa134273a6cdcba7fef3f45c6",
+    "tests/operational/doc.go": "sha256:ed911c9e460ef1502b8364fd6c69bec91d4328005453682dedcbd1956d0d2339"
+  }
+}

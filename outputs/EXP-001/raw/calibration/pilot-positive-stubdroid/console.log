@@ -1,0 +1,19 @@
+Must specify at least one definition file for StubDroid
+        0.08 real         0.08 user         0.02 sys
+            48513024  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4356  page reclaims
+                   9  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  54  voluntary context switches
+                 648  involuntary context switches
+           718854369  instructions retired
+           317083201  cycles elapsed
+            29247680  peak memory footprint

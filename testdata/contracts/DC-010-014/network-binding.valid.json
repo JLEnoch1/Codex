@@ -1,0 +1,16 @@
+{
+  "schema_version": "network-binding-evidence/v1",
+  "binding_id": "binding:7777777777777777777777777777777777777777777777777777777777777777",
+  "artifact_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "endpoint": {
+    "scheme": "https",
+    "host": "unapproved.example",
+    "path": "/collect"
+  },
+  "connection_anchor_id": "anchor:8888888888888888888888888888888888888888888888888888888888888888",
+  "stream_anchor_id": "anchor:9999999999999999999999999999999999999999999999999999999999999999",
+  "sink_anchor_id": "anchor:3333333333333333333333333333333333333333333333333333333333333333",
+  "policy_result": "NOT_ALLOWED",
+  "policy_sha256": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "complete": true
+}

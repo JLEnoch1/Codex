@@ -1,0 +1,33 @@
+{
+  "task": "T017",
+  "timestamp": "2026-07-27T07:52:14Z",
+  "command": "make test-security TEST=SEC-006 EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "expected_failure_marker": "EXPECTED_ASSERTION_FAILURE:SEC-006",
+    "red_phase": true,
+    "negative_oracles": [
+      "absolute path",
+      "traversal",
+      "symlink",
+      "non-regular directory",
+      "cross-root reference",
+      "unsafe archive reference",
+      "malformed JSON",
+      "duplicate JSON key",
+      "unbounded document",
+      "unbounded nesting",
+      "unbounded string"
+    ]
+  },
+  "artifacts": {
+    "internal/contracts/path.go": "sha256:17d962ac81cf6012666b7403263d6daac1dd7b4bdc28a6c81b001fcad3c8f3ff",
+    "internal/contracts/path_test.go": "sha256:9d0b5623fef93e8612748af997806dae1a637fef2ac3f6fee6662b0cd9aa9ce9",
+    "tests/security/malformed_input_test.go": "sha256:a8cb5bcd45927a5b8b8739826b5a5a41fd37be85421422590d4c4c7f95030fc2",
+    "scripts/run-go-tests.sh": "sha256:231f7385e81f06ba20f6e24e9dbcdb097d04405d48db44205ef3586bbf5882f5"
+  }
+}

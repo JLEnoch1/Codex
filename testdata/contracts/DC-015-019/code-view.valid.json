@@ -1,0 +1,21 @@
+{
+  "schema_version": "code-view/v1",
+  "producer": {
+    "name": "jadx",
+    "version": "1.5.5",
+    "sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "artifact_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "method_descriptor": "Lexample/Device;->readId()Ljava/lang/String;",
+  "requested_anchor_ids": [
+    "anchor:2222222222222222222222222222222222222222222222222222222222222222"
+  ],
+  "view_kind": "JAVA_LIKE",
+  "mapping_confidence": "METHOD_ONLY",
+  "content_ref": "views/device.java.txt",
+  "content_sha256": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "warnings": [
+    "Readable view is non-authoritative."
+  ],
+  "authoritative": false
+}

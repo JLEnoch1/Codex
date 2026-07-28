@@ -1,0 +1,36 @@
+{
+  "task": "T024",
+  "timestamp": "2026-07-27T08:09:32Z",
+  "command": "make test-unit TEST=UT-004",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "status": "passed",
+    "coverage": [
+      "complete pinned local identity set",
+      "missing identity rejection",
+      "asset digest mismatch rejection",
+      "capability producer mismatch rejection",
+      "mutable image reference rejection",
+      "implicit host tool rejection",
+      "outside-root identity rejection"
+    ]
+  },
+  "artifacts": {
+    "internal/gate/profile.go": "sha256:0471cee695a8b303527d337d75bfd6a46b8954bb2fdeab1245157985ce55a6b5",
+    "internal/gate/profile_test.go": "sha256:39d9732a432fa744c45b0a92c92ab78ef8d659b6f7ef8bb26f16fad22894c5ec",
+    "testdata/contracts/profile-identities": "sha256:b5470e51f545c8d3af5eb5668ac0edea21e70078b4083ccf6aed8947bc7f964d"
+  },
+  "assertions": {
+    "local_only": true,
+    "all_identity_paths_explicit": true,
+    "implicit_defaults": false,
+    "profile_and_capability_contracts": [
+      "DC-006",
+      "DC-007"
+    ]
+  }
+}

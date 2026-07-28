@@ -1,0 +1,11 @@
+fixture=negative
+run_number=2
+start_utc=2026-07-24T06:45:54Z
+end_utc=2026-07-24T06:45:55Z
+wall_clock_seconds=1
+process_exit_code=0
+network_policy=deny network* (macOS sandbox-exec)
+flowdroid_sha256=51dadead47a173c494c2fa4855b1e8bd3b54e702a2c4b5ed58e60153009ae218
+android_platform_sha256=2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264
+max_threads=4
+phase_timeouts_seconds=600

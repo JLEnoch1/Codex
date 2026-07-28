@@ -1,0 +1,404 @@
+{
+  "active_since": "2026-07-27T08:19:24+00:00",
+  "active_task": "T029",
+  "artifact_hashes": {
+    "plan_sha256": "cbd86fb828e2ae5ccb435d3f14c2ef875a0d7345534096de5b5d8cd109d0bed0",
+    "spec_sha256": "154321f8fca6709c48ff598485054d621a99236bdd4b4f93f949ed215bf9a4f7",
+    "tasks_definition_sha256": "cd63e866b2d724bd2c8e46bf79d54faa70a44b546ee634e65cea90e6effc7436"
+  },
+  "configuration": {
+    "fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed",
+    "model": "gpt-5.6-sol",
+    "permission_profile": "disabled",
+    "reasoning_effort": "high"
+  },
+  "created_at": "2026-07-27T06:50:43+00:00",
+  "failure_counts": {},
+  "feature_dir": "specs/001-authorized-apk-report",
+  "from_task": "T001",
+  "history": [
+    {
+      "at": "2026-07-27T06:51:20+00:00",
+      "event": "claimed",
+      "task": "T001"
+    },
+    {
+      "at": "2026-07-27T06:56:44+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T001",
+      "task": "T001",
+      "verify_command": "go env GOMOD && go version"
+    },
+    {
+      "at": "2026-07-27T06:56:57+00:00",
+      "event": "claimed",
+      "task": "T002"
+    },
+    {
+      "at": "2026-07-27T07:00:19+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T002",
+      "task": "T002",
+      "verify_command": "go list ./..."
+    },
+    {
+      "at": "2026-07-27T07:00:35+00:00",
+      "event": "claimed",
+      "task": "T003"
+    },
+    {
+      "at": "2026-07-27T07:04:02+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T003",
+      "task": "T003",
+      "verify_command": "go mod verify"
+    },
+    {
+      "at": "2026-07-27T07:04:49+00:00",
+      "event": "claimed",
+      "task": "T004"
+    },
+    {
+      "at": "2026-07-27T07:06:05+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T004",
+      "task": "T004",
+      "verify_command": "make -n acceptance-preflight test-unit test-contract test-integration test-e2e test-security test-operational test-usability acceptance acceptance-verify && make test-unit TEST=harness-self-test EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:06:30+00:00",
+      "event": "claimed",
+      "task": "T005"
+    },
+    {
+      "at": "2026-07-27T07:07:52+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T005",
+      "task": "T005",
+      "verify_command": "make test-security TEST=SEC-008A EXPECT=fail && make test-security TEST=SEC-008B EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:08:39+00:00",
+      "event": "claimed",
+      "task": "T006"
+    },
+    {
+      "at": "2026-07-27T07:23:50+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T006",
+      "task": "T006",
+      "verify_command": "make verify-lockfiles format-check vet build-reproducible test-security TEST=SEC-008A && make test-security TEST=SEC-008B EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:24:08+00:00",
+      "event": "claimed",
+      "task": "T007"
+    },
+    {
+      "at": "2026-07-27T07:26:29+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T007",
+      "task": "T007",
+      "verify_command": "make test-operational TEST=OPT-005 EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:26:41+00:00",
+      "event": "claimed",
+      "task": "T008"
+    },
+    {
+      "at": "2026-07-27T07:28:01+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T008",
+      "task": "T008",
+      "verify_command": "make test-unit TEST=UT-005 EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:28:35+00:00",
+      "event": "checkpoint",
+      "name": "Phase 1",
+      "progress": {
+        "completed_count": 8,
+        "completed_through": "T008",
+        "first_incomplete": "T009",
+        "incomplete_count": 84,
+        "total": 92
+      },
+      "summary_file": "work/task-evidence/phase-1-checkpoint.json"
+    },
+    {
+      "at": "2026-07-27T07:28:59+00:00",
+      "event": "claimed",
+      "task": "T009"
+    },
+    {
+      "at": "2026-07-27T07:30:17+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T009",
+      "task": "T009",
+      "verify_command": "make test-unit test-operational TEST=UT-001,OPT-004 EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:33:03+00:00",
+      "event": "claimed",
+      "task": "T010"
+    },
+    {
+      "at": "2026-07-27T07:33:12+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T010",
+      "task": "T010",
+      "verify_command": "make test-contract TEST=CT-001-005 EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:33:26+00:00",
+      "event": "claimed",
+      "task": "T011"
+    },
+    {
+      "at": "2026-07-27T07:34:46+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T011",
+      "task": "T011",
+      "verify_command": "make test-contract TEST=CT-006-009 EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:34:53+00:00",
+      "event": "claimed",
+      "task": "T012"
+    },
+    {
+      "at": "2026-07-27T07:36:36+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T012",
+      "task": "T012",
+      "verify_command": "make test-contract TEST=CT-010-014 EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:36:45+00:00",
+      "event": "claimed",
+      "task": "T013"
+    },
+    {
+      "at": "2026-07-27T07:38:21+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T013",
+      "task": "T013",
+      "verify_command": "make test-contract TEST=CT-015-019 EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:38:55+00:00",
+      "event": "claimed",
+      "task": "T014"
+    },
+    {
+      "at": "2026-07-27T07:40:39+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T014",
+      "task": "T014",
+      "verify_command": "make test-unit TEST=UT-001"
+    },
+    {
+      "at": "2026-07-27T07:41:01+00:00",
+      "event": "claimed",
+      "task": "T015"
+    },
+    {
+      "at": "2026-07-27T07:48:14+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T015",
+      "task": "T015",
+      "verify_command": "make test-contract TEST=CT-001-019"
+    },
+    {
+      "at": "2026-07-27T07:48:32+00:00",
+      "event": "claimed",
+      "task": "T016"
+    },
+    {
+      "at": "2026-07-27T07:50:04+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T016",
+      "task": "T016",
+      "verify_command": "make test-unit TEST=UT-001"
+    },
+    {
+      "at": "2026-07-27T07:51:02+00:00",
+      "event": "claimed",
+      "task": "T017"
+    },
+    {
+      "at": "2026-07-27T07:52:44+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T017",
+      "task": "T017",
+      "verify_command": "make test-security TEST=SEC-006 EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T07:53:15+00:00",
+      "event": "claimed",
+      "task": "T018"
+    },
+    {
+      "at": "2026-07-27T07:54:29+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T018",
+      "task": "T018",
+      "verify_command": "make test-unit TEST=UT-005"
+    },
+    {
+      "at": "2026-07-27T07:54:57+00:00",
+      "event": "claimed",
+      "task": "T019"
+    },
+    {
+      "at": "2026-07-27T07:57:27+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T019",
+      "task": "T019",
+      "verify_command": "make test-operational TEST=OPT-005"
+    },
+    {
+      "at": "2026-07-27T07:58:11+00:00",
+      "event": "claimed",
+      "task": "T020"
+    },
+    {
+      "at": "2026-07-27T07:59:27+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T020",
+      "task": "T020",
+      "verify_command": "go test ./internal/supervisor -run TestFakeExecutorLifecycle"
+    },
+    {
+      "at": "2026-07-27T08:00:21+00:00",
+      "event": "claimed",
+      "task": "T021"
+    },
+    {
+      "at": "2026-07-27T08:02:02+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T021",
+      "task": "T021",
+      "verify_command": "make test-unit TEST=UT-009,UT-010 EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T08:03:30+00:00",
+      "event": "claimed",
+      "task": "T022"
+    },
+    {
+      "at": "2026-07-27T08:05:23+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T022",
+      "task": "T022",
+      "verify_command": "make test-security test-unit TEST=SEC-006,UT-009,UT-010"
+    },
+    {
+      "at": "2026-07-27T08:06:06+00:00",
+      "event": "claimed",
+      "task": "T023"
+    },
+    {
+      "at": "2026-07-27T08:07:46+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T023",
+      "task": "T023",
+      "verify_command": "make test-unit TEST=UT-004 EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T08:08:04+00:00",
+      "event": "claimed",
+      "task": "T024"
+    },
+    {
+      "at": "2026-07-27T08:09:58+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T024",
+      "task": "T024",
+      "verify_command": "make test-unit TEST=UT-004"
+    },
+    {
+      "at": "2026-07-27T08:10:12+00:00",
+      "event": "claimed",
+      "task": "T025"
+    },
+    {
+      "at": "2026-07-27T08:10:57+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T025",
+      "task": "T025",
+      "verify_command": "make test-unit test-contract"
+    },
+    {
+      "at": "2026-07-27T08:10:57+00:00",
+      "event": "checkpoint",
+      "name": "Phase 2",
+      "progress": {
+        "completed_count": 25,
+        "completed_through": "T025",
+        "first_incomplete": "T026",
+        "incomplete_count": 67,
+        "total": 92
+      },
+      "summary_file": "work/task-evidence/T025/checkpoint.json"
+    },
+    {
+      "at": "2026-07-27T08:11:18+00:00",
+      "event": "claimed",
+      "task": "T026"
+    },
+    {
+      "at": "2026-07-27T08:15:28+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T026",
+      "task": "T026",
+      "verify_command": "go test ./tests/e2e -run TestRequestGateFixtures"
+    },
+    {
+      "at": "2026-07-27T08:15:50+00:00",
+      "event": "claimed",
+      "task": "T027"
+    },
+    {
+      "at": "2026-07-27T08:17:33+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T027",
+      "task": "T027",
+      "verify_command": "make test-unit test-integration test-e2e TEST=request-gate EXPECT=fail"
+    },
+    {
+      "at": "2026-07-27T08:17:44+00:00",
+      "event": "claimed",
+      "task": "T028"
+    },
+    {
+      "at": "2026-07-27T08:19:07+00:00",
+      "event": "completed",
+      "evidence": "work/task-evidence/T028",
+      "task": "T028",
+      "verify_command": "go test ./internal/cli -run TestScanArguments"
+    },
+    {
+      "at": "2026-07-27T08:19:24+00:00",
+      "event": "claimed",
+      "task": "T029"
+    }
+  ],
+  "last_checkpoint": {
+    "at": "2026-07-27T08:10:57+00:00",
+    "name": "Phase 2",
+    "progress": {
+      "completed_count": 25,
+      "completed_through": "T025",
+      "first_incomplete": "T026",
+      "incomplete_count": 67,
+      "total": 92
+    },
+    "summary_file": "work/task-evidence/T025/checkpoint.json"
+  },
+  "schema_version": 1,
+  "status": "active",
+  "through_task": "T092",
+  "updated_at": "2026-07-27T08:19:24+00:00"
+}

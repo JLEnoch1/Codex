@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:network-binding-evidence:v1",
+  "title": "network-binding-evidence/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "binding_id", "artifact_sha256", "endpoint", "connection_anchor_id", "stream_anchor_id", "sink_anchor_id", "policy_result", "policy_sha256", "complete"],
+  "properties": {
+    "schema_version": {"const": "network-binding-evidence/v1"},
+    "binding_id": {"type": "string", "pattern": "^binding:[0-9a-f]{64}$"},
+    "artifact_sha256": {"$ref": "#/$defs/digest"},
+    "endpoint": {"type": "object", "additionalProperties": false, "required": ["scheme", "host", "path"], "properties": {"scheme": {"enum": ["http", "https"]}, "host": {"type": "string", "minLength": 1, "maxLength": 253}, "path": {"type": "string", "minLength": 1, "maxLength": 2048}}},
+    "connection_anchor_id": {"$ref": "#/$defs/anchor"},
+    "stream_anchor_id": {"$ref": "#/$defs/anchor"},
+    "sink_anchor_id": {"$ref": "#/$defs/anchor"},
+    "policy_result": {"enum": ["NOT_ALLOWED", "ALLOWED"]},
+    "policy_sha256": {"$ref": "#/$defs/digest"},
+    "complete": {"const": true}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "anchor": {"type": "string", "pattern": "^anchor:[0-9a-f]{64}$"}
+  }
+}

@@ -1,0 +1,29 @@
+[main] INFO soot.jimple.infoflow.cmd.MainClass - Analyzing app /Users/zcy/Documents/Codex/2026-07-24/apk-source-sink/work/exp001/build/positive/positive-signed.apk (1 of 1)...
+[main] INFO soot.jimple.infoflow.android.SetupApplication - Initializing Soot...
+The data flow analysis has failed. Error message: error: target android.jar /Users/zcy/Library/Android/sdk/platforms/android-35/android.jar does not exist.
+soot.AndroidPlatformException: error: target android.jar /Users/zcy/Library/Android/sdk/platforms/android-35/android.jar does not exist.
+	at soot.Scene.getAndroidJarPath(Scene.java:435)
+	at soot.jimple.infoflow.android.SetupApplication.getClasspath(SetupApplication.java:1223)
+	at soot.jimple.infoflow.android.SetupApplication.initializeSoot(SetupApplication.java:1270)
+	at soot.jimple.infoflow.android.SetupApplication.runInfoflow(SetupApplication.java:1564)
+	at soot.jimple.infoflow.android.SetupApplication.runInfoflow(SetupApplication.java:1509)
+	at soot.jimple.infoflow.cmd.MainClass.run(MainClass.java:359)
+	at soot.jimple.infoflow.cmd.MainClass.main(MainClass.java:257)
+        0.25 real         0.20 user         0.04 sys
+            64389120  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3615  page reclaims
+                1743  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 232  voluntary context switches
+                3011  involuntary context switches
+          1447995751  instructions retired
+           728669026  cycles elapsed
+            44927360  peak memory footprint

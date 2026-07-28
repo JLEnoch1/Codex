@@ -1,0 +1,2 @@
+<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver,java.lang.String)> -> _SOURCE_
+<java.io.OutputStream: void write(byte[])> -> _SINK_

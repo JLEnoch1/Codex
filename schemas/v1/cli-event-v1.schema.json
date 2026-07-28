@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:cli-event:v1",
+  "title": "cli-event/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event", "request_id", "scan_id", "phase", "timestamp", "sequence", "state", "reason_code"],
+  "properties": {
+    "schema_version": {"const": "cli-event/v1"},
+    "event": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,127}$"},
+    "request_id": {"type": "string", "pattern": "^req:[a-z0-9-]{8,128}$"},
+    "scan_id": {"type": ["string", "null"], "pattern": "^scan:[a-z0-9-]{8,128}$"},
+    "phase": {"enum": ["REQUEST", "GATE", "PROFILE", "ANALYSIS", "EVIDENCE", "VIEW", "REPORT", "PUBLICATION", "TERMINAL"]},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "sequence": {"type": "integer", "minimum": 0, "maximum": 1000000},
+    "state": {"type": ["string", "null"], "enum": [null, "REQUEST_REJECTED", "COMPLETE_FINDINGS", "COMPLETE_NO_TARGET_FINDING", "UNSUPPORTED", "INCOMPLETE"]},
+    "reason_code": {"type": ["string", "null"], "pattern": "^[A-Z][A-Z0-9_]{2,127}$"}
+  }
+}

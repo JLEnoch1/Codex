@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP-001 Static Data-Flow Report</title>
+<style>
+body { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+       max-width: 1120px; margin: 40px auto; padding: 0 24px; color: #17202a; }
+h1, h2 { line-height: 1.2; }
+.status { display: inline-block; background: #e8f7ee; color: #176b3a;
+           border: 1px solid #9bd7af; border-radius: 999px; padding: 4px 12px; }
+.warning { background: #fff8e5; border-left: 4px solid #d99b16; padding: 12px 16px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+th, td { border: 1px solid #d7dde5; padding: 8px; text-align: left; vertical-align: top;
+          overflow-wrap: anywhere; word-break: break-word; }
+th { background: #f4f6f8; }
+th:nth-child(1) { width: 3%; }
+th:nth-child(2) { width: 15%; }
+th:nth-child(3) { width: 30%; }
+th:nth-child(4) { width: 10%; }
+th:nth-child(5) { width: 42%; }
+td code { white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.mono { overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<h1>EXP-001: Device identifier to unapproved network domain</h1>
+<p><span class="status">PASS · E3 high-confidence static</span></p>
+<p><strong>Finding ID:</strong> <span class="mono">finding:cff5811cb8c099f7b03c61b09dab0906c33e8942be2de4ddd5cb38fe798e56eb</span></p>
+<p><strong>What:</strong> ANDROID_ID reaches an HttpURLConnection request body
+through application methods. The endpoint is
+<code>https://collector.invalid/upload</code>, outside the empty EXP-001 allow-list.</p>
+<p><strong>Where:</strong>
+<code>com.example.exp001.positive.MainActivity.transmit</code></p>
+<div class="warning"><strong>Evidence meaning:</strong> this proves a reachable
+static data flow in the pinned analysis model. It does not prove that a runtime
+request succeeded. JADX is display-only and did not decide this result.</div>
+
+<h2>Source–Sink proof</h2>
+<table>
+<thead><tr><th>#</th><th>Role</th><th>Method</th><th>DEX offset</th><th>Jimple statement</th></tr></thead>
+<tbody><tr><td>1</td><td>source</td><td><code>&lt;com.example.exp001.positive.MainActivity: java.lang.String readDeviceIdentifier()&gt;</code></td><td><code>0x0002be</code></td><td><code>$r1 = staticinvoke &lt;android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver,java.lang.String)&gt;($r0, &quot;android_id&quot;)</code></td></tr>
+<tr><td>2</td><td>propagation return</td><td><code>&lt;com.example.exp001.positive.MainActivity: java.lang.String readDeviceIdentifier()&gt;</code></td><td><code>0x0002c6</code></td><td><code>return $r1</code></td></tr>
+<tr><td>3</td><td>propagation call</td><td><code>&lt;com.example.exp001.positive.MainActivity: void onCreate(android.os.Bundle)&gt;</code></td><td><code>0x000316</code></td><td><code>specialinvoke this.&lt;com.example.exp001.positive.MainActivity: void forwardToNetwork(java.lang.String)&gt;($r0)</code></td></tr>
+<tr><td>4</td><td>propagation call</td><td><code>&lt;com.example.exp001.positive.MainActivity: void forwardToNetwork(java.lang.String)&gt;</code></td><td><code>0x0002f0</code></td><td><code>specialinvoke this.&lt;com.example.exp001.positive.MainActivity: void transmit(java.lang.String)&gt;($r0)</code></td></tr>
+<tr><td>5</td><td>propagation transform</td><td><code>&lt;com.example.exp001.positive.MainActivity: void transmit(java.lang.String)&gt;</code></td><td><code>0x000364</code></td><td><code>$r4 = virtualinvoke $r0.&lt;java.lang.String: byte[] getBytes(java.nio.charset.Charset)&gt;($r3)</code></td></tr>
+<tr><td>6</td><td>sink</td><td><code>&lt;com.example.exp001.positive.MainActivity: void transmit(java.lang.String)&gt;</code></td><td><code>0x000374</code></td><td><code>virtualinvoke $r5.&lt;java.io.OutputStream: void write(byte[])&gt;($r4)</code></td></tr></tbody>
+</table>
+
+<h2>Determinism and negative control</h2>
+<ul>
+<li>Positive runs: 1, 1, 1 target path.</li>
+<li>Negative runs: 0, 0, 0 target paths.</li>
+<li>Canonical Finding Core SHA-256:
+<span class="mono">b23a8f4ff9ef4d861217cfb3b089177fdc571b96ce7b749b719ff253a5d1cdc8</span>.</li>
+<li>All three normalized positive Finding Core objects are identical.</li>
+<li>Raw XML telemetry is not used in stable identity.</li>
+</ul>
+
+<h2>Remediation</h2>
+<p>Do not put ANDROID_ID in the request body. Send a fixed non-sensitive status
+value or remove the request, and enforce a reviewed endpoint allow-list.</p>
+<ol>
+<li>Rebuild and sign the remediated APK.</li>
+<li>Run the same pinned rule and confirm the original taint path is absent.</li>
+<li>Confirm analysis completed; missing output must not be treated as zero findings.</li>
+<li>Verify Source and Sink may exist independently without a path between them.</li>
+</ol>
+
+<h2>Limitations</h2>
+<ul>
+<li>Synthetic, team-owned, single-DEX, un-obfuscated fixture only.</li><li>Static reachability is not proof that a runtime request succeeded.</li><li>JADX is a non-binding display view and does not decide the Finding.</li><li>StubDroid summaries from the verified FlowDroid distribution are required to model String.getBytes propagation.</li><li>The Android 36.1 platform JAR was used to analyze a targetSdk 35 fixture because no android-35 platform was installed.</li>
+</ul>
+</body>
+</html>

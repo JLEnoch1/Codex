@@ -1,0 +1,25 @@
+{
+  "task": "T019",
+  "timestamp": "2026-07-27T07:56:55Z",
+  "command": "make test-operational TEST=OPT-005",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "tests": [
+      "TestOPT005DevelopmentEvidenceIsCompleteRedactedAndOrdered",
+      "TestOPT005CLIEventsAreStructuredOrderedAndNonAuthoritative"
+    ],
+    "cli_event": "DC-019 validated, recorder-owned timestamp and monotonic sequence",
+    "identity": "event identity excludes wall-clock timestamp",
+    "redaction": "authorization, credentials, tokens, secrets, passwords, and raw APK content are replaced",
+    "authority_boundary": "events observe but cannot mutate committed summary truth"
+  },
+  "artifacts": {
+    "internal/audit/events.go": "sha256:23287bfe388dfa9b80a193581812fd8e57b370add617b8cb13c29417fcd0a21a",
+    "internal/audit/development_evidence.go": "sha256:f1dcc30cf9a87f193a1d900383dc8ecbd23b62aa6aad577bf0d1e323537a0e70",
+    "internal/audit/events_test.go": "sha256:5f56362cc2d45f2561a426d33d344e751b031846a03ed92279e219bdd69016b6"
+  }
+}

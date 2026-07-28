@@ -1,0 +1,19 @@
+{
+  "schema_version": "report/v1",
+  "scan_id": "scan:12345678",
+  "artifact_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "profile_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "terminal_state": "COMPLETE_FINDINGS",
+  "summary": "The fixed rule found one statically reachable device-identifier path.",
+  "impact": "An unapproved endpoint may receive a device identifier.",
+  "evidence_refs": [
+    "evidence/finding-core.json"
+  ],
+  "remediation": "Remove the identifier flow or explicitly approve the required endpoint.",
+  "retest": "Run the same pinned profile and confirm no fixed-rule path remains.",
+  "limitations": [
+    "Static reachability does not prove runtime transmission."
+  ],
+  "template_sha256": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "runtime_confirmed": false
+}

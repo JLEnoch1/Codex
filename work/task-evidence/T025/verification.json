@@ -1,0 +1,9 @@
+{
+  "task": "T025",
+  "timestamp": "2026-07-27T08:10:29Z",
+  "command": "make test-unit test-contract",
+  "exit_code": 0,
+  "status": "passed",
+  "checkpoint": "work/task-evidence/T025/checkpoint.json",
+  "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "worker-request/v1",
+  "scan_id": "scan:12345678",
+  "artifact_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "profile_sha256": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "operation": "ANALYZE",
+  "network": "NONE",
+  "input_mounts": [
+    {
+      "source_ref": "inputs/app.apk",
+      "target": "/input/app.apk",
+      "mode": "READ_ONLY"
+    },
+    {
+      "source_ref": "profiles/active",
+      "target": "/profile/active",
+      "mode": "READ_ONLY"
+    }
+  ],
+  "output_mount": {
+    "source_ref": "staging/worker",
+    "target": "/output",
+    "mode": "READ_WRITE_SCOPED"
+  },
+  "deadline_seconds": 300,
+  "expected_outputs": [
+    "analysis-result.json",
+    "raw/flowdroid.log"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "task": "T016",
+  "timestamp": "2026-07-27T07:49:30Z",
+  "command": "make test-unit TEST=UT-001",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "tests": [
+      "TestUT001CanonicalIdentityVectors",
+      "TestUT001StrictJSONBoundsAndTrailingData"
+    ],
+    "identity_primitives": [
+      "CanonicalJSON",
+      "CanonicalSHA256",
+      "SHA256Digest",
+      "StableIdentity"
+    ],
+    "selector_hook": "SemanticSelector with fail-closed SelectSemanticFields helper",
+    "telemetry_invariance": "two inputs with different telemetry produced the same finding identity",
+    "semantic_sensitivity": "a changed rule produced a different identity"
+  },
+  "artifacts": {
+    "internal/contracts/canonical.go": "sha256:aca74f70fdb4037da33e92a15dc4e26bb38079bfadf5de586dcad7157a0048fc",
+    "internal/contracts/canonical_test.go": "sha256:2c8801fd5a78005a7a3da0ce50f65464eb342fd3ee834dcd749e019e8da5eed8"
+  }
+}

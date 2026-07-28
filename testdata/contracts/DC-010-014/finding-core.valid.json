@@ -1,0 +1,26 @@
+{
+  "schema_version": "finding-core/v1",
+  "finding_id": "finding:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "artifact_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "rule_id": "ANDROID-DEVICE-ID-UNAPPROVED-NETWORK-001",
+  "rule_sha256": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "policy_sha256": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "evidence_level": "E3",
+  "confidence": "DETERMINISTIC",
+  "verdict": "TARGET_PATH_FOUND",
+  "coverage": "FIXED_RULE_COMPLETE",
+  "path_ref": "evidence/taint-path.json",
+  "anchor_refs": [
+    "evidence/source-anchor.json",
+    "evidence/sink-anchor.json"
+  ],
+  "network_binding_ref": "evidence/network-binding.json",
+  "limitations": [
+    "Static reachability does not prove runtime transmission."
+  ],
+  "producer": {
+    "name": "deterministic-decision-kernel",
+    "version": "1.0.0",
+    "sha256": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+  }
+}

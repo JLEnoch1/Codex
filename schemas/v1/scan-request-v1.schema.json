@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:scan-request:v1",
+  "title": "scan-request/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "apk_ref", "authorization_ref", "allow_domains_ref", "profile_ref", "output_ref", "received_at"],
+  "properties": {
+    "schema_version": {"const": "scan-request/v1"},
+    "request_id": {"type": "string", "pattern": "^req:[a-z0-9-]{8,128}$"},
+    "apk_ref": {"$ref": "#/$defs/path"},
+    "authorization_ref": {"$ref": "#/$defs/path"},
+    "allow_domains_ref": {"$ref": "#/$defs/path"},
+    "profile_ref": {"$ref": "#/$defs/path"},
+    "output_ref": {"$ref": "#/$defs/path"},
+    "received_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {"path": {"type": "string", "minLength": 1, "maxLength": 1024, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[^\\u0000]+$"}}
+}

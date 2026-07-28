@@ -1,0 +1,22 @@
+{
+  "task": "T001",
+  "timestamp": "2026-07-27T06:56:25Z",
+  "command": "go env GOMOD && go version",
+  "environment": {
+    "go_binary": "/Users/zcy/.cache/codex-toolchains/go1.26.5-darwin-arm64/go/bin/go",
+    "host": "darwin/arm64"
+  },
+  "result": {
+    "exit_code": 0,
+    "gomod": "/Users/zcy/Documents/Codex/2026-07-24/apk-source-sink/go.mod",
+    "go_version": "go version go1.26.5 darwin/arm64"
+  },
+  "toolchain_archive": {
+    "filename": "go1.26.5.darwin-arm64.tar.gz",
+    "source": "https://mirrors.aliyun.com/golang/go1.26.5.darwin-arm64.tar.gz",
+    "official_metadata": "https://go.dev/dl/?mode=json",
+    "expected_sha256": "efb87ff28af9a188d0536ef5d42e63dd52ba8263cd7344a993cc48dd11dedb6a",
+    "actual_sha256": "efb87ff28af9a188d0536ef5d42e63dd52ba8263cd7344a993cc48dd11dedb6a"
+  },
+  "go_mod_sha256": "9b6b616a340ea0baa8fab9506189e72c42a961eba2aa1a6aca2a6bf83199d26c"
+}

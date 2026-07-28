@@ -1,0 +1,34 @@
+{
+  "task": "T022",
+  "timestamp": "2026-07-27T08:04:50Z",
+  "command": "make test-security test-unit TEST=SEC-006,UT-009,UT-010",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "tests": [
+      "TestSEC006UnsafeFilesystemPaths",
+      "TestSEC006UnsafeArchiveReferences",
+      "TestSEC006MalformedAndUnboundedJSON",
+      "TestUT009OutputClaimFormsAndExclusion",
+      "TestUT010NoReplaceManifestLastAndRecovery"
+    ],
+    "claim": "absent or empty real directory, exclusive no-follow lock, mode 0700 staging",
+    "files": "normalized relative regular files, exclusive no-follow mode 0600 creation",
+    "promotion": "same-filesystem hard-link no-replace followed by source removal and directory sync",
+    "commit": "content sync and promotion precede exclusive manifest write, manifest sync, and root sync",
+    "recovery": "stale staging is reported without deletion, repair, merge, or resume",
+    "regression_command": "make test-contract TEST=CT-001-019",
+    "regression_exit_code": 0
+  },
+  "artifacts": {
+    "internal/contracts/path.go": "sha256:beed19c83154d2b41b0e3fd0eb0312fb8a96f945cf5e42b150a21ae4ac24462c",
+    "internal/contracts/path_test.go": "sha256:9d0b5623fef93e8612748af997806dae1a637fef2ac3f6fee6662b0cd9aa9ce9",
+    "internal/contracts/schema_registry.go": "sha256:8233383e90c669f0d82eef96e251134806890bcef52d608a2ee35791f8969fe0",
+    "internal/bundle/filesystem.go": "sha256:218736eba6aa1fedd5ff3dd0132996ef07b8f45b03e280b486fea897b0644117",
+    "internal/bundle/filesystem_test.go": "sha256:b65e3c3320929748c79db3db0441e7bcf895ddb7166ab959c3fb58ccb85bc7e3",
+    "tests/security/malformed_input_test.go": "sha256:a8cb5bcd45927a5b8b8739826b5a5a41fd37be85421422590d4c4c7f95030fc2"
+  }
+}

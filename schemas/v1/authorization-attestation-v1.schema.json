@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:authorization-attestation:v1",
+  "title": "authorization-attestation/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "subject", "operator", "purpose", "apk_sha256", "valid_from", "valid_until", "authority_reference"],
+  "properties": {
+    "schema_version": {"const": "authorization-attestation/v1"},
+    "subject": {"type": "string", "minLength": 1, "maxLength": 256},
+    "operator": {"type": "string", "minLength": 1, "maxLength": 256},
+    "purpose": {"type": "string", "minLength": 1, "maxLength": 512},
+    "apk_sha256": {"$ref": "#/$defs/digest"},
+    "valid_from": {"type": "string", "format": "date-time"},
+    "valid_until": {"type": "string", "format": "date-time"},
+    "authority_reference": {"type": "string", "minLength": 1, "maxLength": 512}
+  },
+  "$defs": {"digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}}
+}

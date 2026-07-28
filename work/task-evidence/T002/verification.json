@@ -1,0 +1,25 @@
+{
+  "task": "T002",
+  "timestamp": "2026-07-27T06:58:30Z",
+  "command": "go list ./...",
+  "go_binary": "/Users/zcy/.cache/codex-toolchains/go1.26.5-darwin-arm64/go/bin/go",
+  "result": {
+    "exit_code": 0,
+    "package_count": 13,
+    "packages": [
+      "apk-source-sink/cmd/apk-source-sink",
+      "apk-source-sink/internal/analysis",
+      "apk-source-sink/internal/audit",
+      "apk-source-sink/internal/bundle",
+      "apk-source-sink/internal/cli",
+      "apk-source-sink/internal/contracts",
+      "apk-source-sink/internal/coordinator",
+      "apk-source-sink/internal/decision",
+      "apk-source-sink/internal/evidence",
+      "apk-source-sink/internal/gate",
+      "apk-source-sink/internal/report",
+      "apk-source-sink/internal/supervisor",
+      "apk-source-sink/internal/view"
+    ]
+  }
+}

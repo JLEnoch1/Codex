@@ -1,0 +1,11 @@
+[
+  {"name":"CT-006 valid scan profile","contract":"DC-006","fixture":"scan-profile.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-006 missing immutable identity","contract":"DC-006","fixture":"scan-profile.valid.json","mutation":"profile-missing-identity","expected_code":"ANALYZER_PROFILE_INVALID"},
+  {"name":"CT-007 valid capability manifest","contract":"DC-007","fixture":"engine-capability.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-007 unknown output major","contract":"DC-007","fixture":"engine-capability.valid.json","mutation":"capability-unknown-schema","expected_code":"ANALYZER_PROFILE_INVALID"},
+  {"name":"CT-008 valid narrow worker request","contract":"DC-008","fixture":"worker-request.valid.json","mutation":"","want_valid":true},
+  {"name":"CT-008 expanded worker privileges","contract":"DC-008","fixture":"worker-request.valid.json","mutation":"worker-expanded-privileges","expected_code":"ENV_WORKER_REQUEST_INVALID"},
+  {"name":"CT-009 valid explicit empty","contract":"DC-009","fixture":"analysis-result.empty-valid.json","mutation":"","want_valid":true},
+  {"name":"CT-009 empty without proof","contract":"DC-009","fixture":"analysis-result.empty-valid.json","mutation":"empty-without-proof","expected_code":"ANALYZER_RESULT_INVALID"},
+  {"name":"CT-009 empty with fatal status","contract":"DC-009","fixture":"analysis-result.empty-valid.json","mutation":"empty-with-fatal","expected_code":"ANALYZER_RESULT_INVALID"}
+]

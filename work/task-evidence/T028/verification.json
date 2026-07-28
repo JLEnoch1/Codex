@@ -1,0 +1,27 @@
+{
+  "task": "T028",
+  "timestamp": "2026-07-27T08:18:46Z",
+  "command": "go test ./internal/cli -run TestScanArguments",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "assertions": {
+    "exact_command_shape": "scan <apk> <authorization> <allowed-domains> <profile> <output>",
+    "user_visible_reference_count": 5,
+    "dc_001_producer_valid": true,
+    "relative_distinct_references": true,
+    "stable_rejection_exit": 2,
+    "stable_rejection_has_scan_id": false,
+    "new_terminal_state_added": false
+  },
+  "artifacts": {
+    "cmd/apk-source-sink/main.go": "sha256:8929c0a8987d8c826025a5a3db84d8f60c0ce5221c37a29047867f2f3491a7b7",
+    "internal/cli/scan_command.go": "sha256:adf6656f5dac55f3384913b2066d20a6c2842395cd0dff9e60cbd553e4894ed1",
+    "internal/cli/scan_command_test.go": "sha256:72cdd848b9434b8d17a2c5fff5d602fc7e8d36e5850e172383682dd6aed0f135"
+  }
+}

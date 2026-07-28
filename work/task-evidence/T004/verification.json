@@ -1,0 +1,17 @@
+{
+  "task": "T004",
+  "timestamp": "2026-07-27T07:05:43Z",
+  "command": "make -n acceptance-preflight test-unit test-contract test-integration test-e2e test-security test-operational test-usability acceptance acceptance-verify && make test-unit TEST=harness-self-test EXPECT=fail",
+  "result": {
+    "exit_code": 0,
+    "stable_target_count": 10,
+    "expected_failure_marker": "EXPECTED_ASSERTION_FAILURE:harness-self-test"
+  },
+  "negative_self_checks": {
+    "unexpected_pass_rejected": true,
+    "no_matching_test_rejected": true,
+    "wrong_assertion_rejected": true,
+    "setup_failure_rejected": true
+  },
+  "placeholder_policy": "Unimplemented acceptance targets exit nonzero; dry-run confirms their stable names without claiming acceptance."
+}

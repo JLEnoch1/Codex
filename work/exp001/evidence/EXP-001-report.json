@@ -1,0 +1,329 @@
+{
+  "coverage": {
+    "negative_expected": 0,
+    "negative_observed_each_run": [
+      0,
+      0,
+      0
+    ],
+    "positive_expected": 1,
+    "positive_observed_each_run": [
+      1,
+      1,
+      1
+    ],
+    "target_rule_count": 1
+  },
+  "determinism": {
+    "finding_core_hash_basis": "SHA-256 of UTF-8 canonical JSON with sorted keys and no insignificant whitespace",
+    "finding_core_identical": true,
+    "finding_core_sha256": "b23a8f4ff9ef4d861217cfb3b089177fdc571b96ce7b749b719ff253a5d1cdc8",
+    "finding_id_each_positive_run": [
+      "finding:cff5811cb8c099f7b03c61b09dab0906c33e8942be2de4ddd5cb38fe798e56eb",
+      "finding:cff5811cb8c099f7b03c61b09dab0906c33e8942be2de4ddd5cb38fe798e56eb",
+      "finding:cff5811cb8c099f7b03c61b09dab0906c33e8942be2de4ddd5cb38fe798e56eb"
+    ],
+    "negative_semantic_identical": true,
+    "negative_semantic_sha256": "14e0fdd61f42a707d1b8b61fb0a5693a04addf06f4759841195ecd75302761c1",
+    "positive_raw_xml_byte_identical": false,
+    "positive_raw_xml_unique_hashes": [
+      "3185008ca363f3cc40ed40ebc5d8c4906b44dace7ee053f428fcad3e75db52c2",
+      "a345ccbb506c42fc7121a7c96a6957d57666fce0dd4f9e099fcca2c6d39cdd20"
+    ],
+    "positive_semantic_identical": true,
+    "positive_semantic_sha256": "fe5e515fbe20413c406f1287ece93ae6981781a8ff8a526c6437b47c25e3f10c",
+    "raw_difference_explanation": "The path is identical. FlowDroid embeds runtime MaxMemoryConsumption in XML, so telemetry is excluded from Finding Core identity."
+  },
+  "experiment_id": "EXP-001",
+  "finding": {
+    "description": {
+      "destination": "https://collector.invalid/upload",
+      "impact": "A device identifier can leave the application through a domain outside the empty EXP-001 allow-list.",
+      "preconditions": "MainActivity.onCreate executes and the connection reaches getOutputStream. Static analysis proves reachability, not successful network delivery.",
+      "what": "The application reads ANDROID_ID and propagates it through application methods into the request body written through HttpURLConnection.",
+      "where": "com.example.exp001.positive.MainActivity.transmit"
+    },
+    "finding_core": {
+      "confidence": "high",
+      "coverage_status": "STATIC_COMPLETE_FOR_TARGET_RULE",
+      "decision_owner": {
+        "component": "deterministic-exp001-finding-engine",
+        "policy_digest": "6eff84068e70a1c0f0471607a652dd5b6b852196e78eb9002e6298daa36fb651",
+        "version": "1.0.0"
+      },
+      "evidence_level": "E3",
+      "evidence_refs": [
+        "tp:f292e7d066202b1e8196ac815e70057c5e74946c48e3939100504515fd4fd905",
+        "ev:2e1e64ec212e26df54242157cc4ad3c57a9f0701af1f263aa7ec01d2637bf8ce",
+        "ev:04c7b123d8aa97fe55ae7d5e72c006b68d4cc67faa272bc98c6854af5be06c30",
+        "ev:b0e12c48e0f1994e37dc9c8c3402c5d6376a5b623138aac83bda4012f1edc22d",
+        "ev:3fbe58c88739bc86bdf28fc2265f7226860f06ff51c537bbfb0573d3302db02d",
+        "ev:2d3da6ab205f114f07ff995c643606b936dcae71552c9b56aed9ce12ac03b6be",
+        "ev:7fe5a19b9c1f290bb0e96ff215b2e78a4cd90b36a078f364d7ae83f75af78740",
+        "ev:1ed9c75c710e2101cb212d4ca4bfc986728127bc08776f085bc3aeee4f6e9650"
+      ],
+      "finding_id": "finding:cff5811cb8c099f7b03c61b09dab0906c33e8942be2de4ddd5cb38fe798e56eb",
+      "limitations": [
+        "Synthetic, team-owned, single-DEX, un-obfuscated fixture only.",
+        "Static reachability is not proof that a runtime request succeeded.",
+        "JADX is a non-binding display view and does not decide the Finding.",
+        "StubDroid summaries from the verified FlowDroid distribution are required to model String.getBytes propagation.",
+        "The Android 36.1 platform JAR was used to analyze a targetSdk 35 fixture because no android-35 platform was installed."
+      ],
+      "rule_id": "ANDROID-DEVICE-ID-UNAPPROVED-NETWORK-001",
+      "rule_version": "exp001.2026-07-24.1",
+      "runtime_status": "NOT_REQUESTED",
+      "scan_id": "scan:EXP-001-positive",
+      "schema_version": "finding-core/v1",
+      "severity": {
+        "cvss_vector": null,
+        "cvss_version": null,
+        "rating": "medium",
+        "rationale": "EXP-001 has no production threat model; CVSS is intentionally not inferred from a synthetic fixture."
+      },
+      "title_key": "device_identifier_to_unapproved_network_domain",
+      "verdict": "HIGH_CONFIDENCE_STATIC",
+      "version": 1
+    },
+    "proof": {
+      "apk_sha256": "e9be0b8beeb600f32e874fcb50a3fd0ff95f3d4e57d93b65fca3ff6bb2783a49",
+      "engine": "FlowDroid/Soot",
+      "engine_version": "2.15.1",
+      "network_binding_evidence_id": "ev:2e1e64ec212e26df54242157cc4ad3c57a9f0701af1f263aa7ec01d2637bf8ce",
+      "path": [
+        {
+          "dex_anchor": {
+            "anchor_id": "ev:04c7b123d8aa97fe55ae7d5e72c006b68d4cc67faa272bc98c6854af5be06c30",
+            "artifact_sha256": "e9be0b8beeb600f32e874fcb50a3fd0ff95f3d4e57d93b65fca3ff6bb2783a49",
+            "dex_entry": "classes.dex",
+            "dex_file_offset": "0x0002be",
+            "jadx_display_line": 26,
+            "jimple_display_line": 42,
+            "mapping_confidence": "EXACT_INSTRUCTION",
+            "method_code_unit_offset": "0x0007",
+            "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->readDeviceIdentifier()Ljava/lang/String;",
+            "role": "source",
+            "schema_version": "dex-anchor/v1",
+            "source_debug_line": 32
+          },
+          "jimple": {
+            "access_path": {
+              "TaintSubFields": "true",
+              "Type": "java.lang.String",
+              "Value": "$r1"
+            },
+            "method": "<com.example.exp001.positive.MainActivity: java.lang.String readDeviceIdentifier()>",
+            "statement": "$r1 = staticinvoke <android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver,java.lang.String)>($r0, \"android_id\")"
+          },
+          "path_index": 0
+        },
+        {
+          "dex_anchor": {
+            "anchor_id": "ev:b0e12c48e0f1994e37dc9c8c3402c5d6376a5b623138aac83bda4012f1edc22d",
+            "artifact_sha256": "e9be0b8beeb600f32e874fcb50a3fd0ff95f3d4e57d93b65fca3ff6bb2783a49",
+            "dex_entry": "classes.dex",
+            "dex_file_offset": "0x0002c6",
+            "jadx_display_line": 26,
+            "jimple_display_line": 44,
+            "mapping_confidence": "EXACT_INSTRUCTION",
+            "method_code_unit_offset": "0x000b",
+            "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->readDeviceIdentifier()Ljava/lang/String;",
+            "role": "propagation_return",
+            "schema_version": "dex-anchor/v1",
+            "source_debug_line": 32
+          },
+          "jimple": {
+            "access_path": {
+              "TaintSubFields": "true",
+              "Type": "java.lang.String",
+              "Value": "$r0"
+            },
+            "method": "<com.example.exp001.positive.MainActivity: java.lang.String readDeviceIdentifier()>",
+            "statement": "return $r1"
+          },
+          "path_index": 1
+        },
+        {
+          "dex_anchor": {
+            "anchor_id": "ev:3fbe58c88739bc86bdf28fc2265f7226860f06ff51c537bbfb0573d3302db02d",
+            "artifact_sha256": "e9be0b8beeb600f32e874fcb50a3fd0ff95f3d4e57d93b65fca3ff6bb2783a49",
+            "dex_entry": "classes.dex",
+            "dex_file_offset": "0x000316",
+            "jadx_display_line": 22,
+            "jimple_display_line": 160,
+            "mapping_confidence": "EXACT_INSTRUCTION",
+            "method_code_unit_offset": "0x0007",
+            "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->onCreate(Landroid/os/Bundle;)V",
+            "role": "propagation_call",
+            "schema_version": "dex-anchor/v1",
+            "source_debug_line": 28
+          },
+          "jimple": {
+            "access_path": {
+              "TaintSubFields": "true",
+              "Type": "java.lang.String",
+              "Value": "$r0"
+            },
+            "method": "<com.example.exp001.positive.MainActivity: void onCreate(android.os.Bundle)>",
+            "statement": "specialinvoke this.<com.example.exp001.positive.MainActivity: void forwardToNetwork(java.lang.String)>($r0)"
+          },
+          "path_index": 2
+        },
+        {
+          "dex_anchor": {
+            "anchor_id": "ev:2d3da6ab205f114f07ff995c643606b936dcae71552c9b56aed9ce12ac03b6be",
+            "artifact_sha256": "e9be0b8beeb600f32e874fcb50a3fd0ff95f3d4e57d93b65fca3ff6bb2783a49",
+            "dex_entry": "classes.dex",
+            "dex_file_offset": "0x0002f0",
+            "jadx_display_line": 30,
+            "jimple_display_line": 27,
+            "mapping_confidence": "EXACT_INSTRUCTION",
+            "method_code_unit_offset": "0x0000",
+            "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->forwardToNetwork(Ljava/lang/String;)V",
+            "role": "propagation_call",
+            "schema_version": "dex-anchor/v1",
+            "source_debug_line": 38
+          },
+          "jimple": {
+            "access_path": {
+              "TaintSubFields": "true",
+              "Type": "java.lang.String",
+              "Value": "$r0"
+            },
+            "method": "<com.example.exp001.positive.MainActivity: void forwardToNetwork(java.lang.String)>",
+            "statement": "specialinvoke this.<com.example.exp001.positive.MainActivity: void transmit(java.lang.String)>($r0)"
+          },
+          "path_index": 3
+        },
+        {
+          "dex_anchor": {
+            "anchor_id": "ev:7fe5a19b9c1f290bb0e96ff215b2e78a4cd90b36a078f364d7ae83f75af78740",
+            "artifact_sha256": "e9be0b8beeb600f32e874fcb50a3fd0ff95f3d4e57d93b65fca3ff6bb2783a49",
+            "dex_entry": "classes.dex",
+            "dex_file_offset": "0x000364",
+            "jadx_display_line": 40,
+            "jimple_display_line": 87,
+            "mapping_confidence": "EXACT_INSTRUCTION",
+            "method_code_unit_offset": "0x001a",
+            "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->transmit(Ljava/lang/String;)V",
+            "role": "propagation_transform",
+            "schema_version": "dex-anchor/v1",
+            "source_debug_line": 48
+          },
+          "jimple": {
+            "access_path": {
+              "TaintSubFields": "true",
+              "Type": "byte[]",
+              "Value": "$r4"
+            },
+            "method": "<com.example.exp001.positive.MainActivity: void transmit(java.lang.String)>",
+            "statement": "$r4 = virtualinvoke $r0.<java.lang.String: byte[] getBytes(java.nio.charset.Charset)>($r3)"
+          },
+          "path_index": 4
+        },
+        {
+          "dex_anchor": {
+            "anchor_id": "ev:1ed9c75c710e2101cb212d4ca4bfc986728127bc08776f085bc3aeee4f6e9650",
+            "artifact_sha256": "e9be0b8beeb600f32e874fcb50a3fd0ff95f3d4e57d93b65fca3ff6bb2783a49",
+            "dex_entry": "classes.dex",
+            "dex_file_offset": "0x000374",
+            "jadx_display_line": 42,
+            "jimple_display_line": 91,
+            "mapping_confidence": "EXACT_INSTRUCTION",
+            "method_code_unit_offset": "0x0022",
+            "method_descriptor": "Lcom/example/exp001/positive/MainActivity;->transmit(Ljava/lang/String;)V",
+            "role": "sink",
+            "schema_version": "dex-anchor/v1",
+            "source_debug_line": 50
+          },
+          "jimple": {
+            "access_path": {
+              "TaintSubFields": "true",
+              "Type": "byte[]",
+              "Value": "$r4"
+            },
+            "method": "<com.example.exp001.positive.MainActivity: void transmit(java.lang.String)>",
+            "statement": "virtualinvoke $r5.<java.io.OutputStream: void write(byte[])>($r4)"
+          },
+          "path_index": 5
+        }
+      ],
+      "runtime_confirmed": false,
+      "sanitizer_assessment": "none_found",
+      "static_reachable": true,
+      "taint_path_id": "tp:f292e7d066202b1e8196ac815e70057c5e74946c48e3939100504515fd4fd905",
+      "type": "source_sink"
+    },
+    "remediation": {
+      "affected_method": "Lcom/example/exp001/positive/MainActivity;->transmit(Ljava/lang/String;)V",
+      "bad_pattern": "forwardToNetwork(deviceIdentifier)",
+      "safe_pattern": "forwardToNetwork(\"healthcheck\")",
+      "summary": "Do not place ANDROID_ID in the request body. Send a fixed non-sensitive status value, or remove the request if it is not required. Enforce a reviewed endpoint allow-list.",
+      "verification": [
+        "Rebuild and sign the APK from the remediated source.",
+        "Run the same pinned rule and verify the original taint-path ID is absent.",
+        "Verify analysis completed successfully; do not treat missing engine output as zero findings.",
+        "Confirm the Source and network Sink may still exist independently, but no Source-to-Sink path remains."
+      ]
+    }
+  },
+  "finding_count": 1,
+  "negative_control": {
+    "artifact_sha256": "b9279ea2d5023b4f8f5dbcf6cfbb29827907bb8d1740c6476c62ed262db4e9ef",
+    "control_facts": {
+      "dex_anchors": [
+        {
+          "dex_file_offset": "0x0002ce",
+          "method_code_unit_offset": "0x0007",
+          "role": "source"
+        },
+        {
+          "dex_file_offset": "0x000326",
+          "method_code_unit_offset": "0x0007",
+          "role": "store_source_outside_network_argument"
+        },
+        {
+          "dex_file_offset": "0x00032a",
+          "method_code_unit_offset": "0x0009",
+          "role": "constant_network_argument"
+        },
+        {
+          "dex_file_offset": "0x00032e",
+          "method_code_unit_offset": "0x000b",
+          "role": "network_helper_call"
+        },
+        {
+          "dex_file_offset": "0x00038c",
+          "method_code_unit_offset": "0x0022",
+          "role": "network_write"
+        }
+      ],
+      "jadx_display_lines": {
+        "constant_network_call": 24,
+        "sink": 44,
+        "source": 28
+      },
+      "jimple_constant_propagation_evidence": {
+        "forward_helper_display_line": 28,
+        "on_create_display_line": 163
+      },
+      "network_argument": "healthcheck",
+      "network_sink_present": true,
+      "source_passed_to_sink": false,
+      "source_read": true
+    },
+    "engine_completion_evidence": "Each console log contains 'Found 0 leaks from 0 sources'; analysis-status is complete.",
+    "engine_result_artifact": "FlowDroid 2.15.1 emits no XML when zero results are found. The normalizer therefore distinguishes explicit successful-zero logs from missing output caused by failure.",
+    "finding_created": false,
+    "formal_runs": 3,
+    "result_count_each_run": [
+      0,
+      0,
+      0
+    ],
+    "schema_version": "negative-control/v1",
+    "target_rule_id": "ANDROID-DEVICE-ID-UNAPPROVED-NETWORK-001"
+  },
+  "schema_version": "exp001-template-report/v1",
+  "status": "PASS"
+}

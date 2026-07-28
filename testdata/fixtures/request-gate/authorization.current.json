@@ -1,0 +1,10 @@
+{
+  "schema_version": "authorization-attestation/v1",
+  "subject": "com.example.authorized",
+  "operator": "Authorized Development Fixture",
+  "purpose": "Authorized static source-to-sink assessment",
+  "apk_sha256": "sha256:8c2d7b12c2ba7648c56e8ed1a57f2ef83352167a74ce4722f0039f6f2ae26c98",
+  "valid_from": "2026-07-01T00:00:00Z",
+  "valid_until": "2027-07-01T00:00:00Z",
+  "authority_reference": "fixture:request-gate/current"
+}

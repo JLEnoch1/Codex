@@ -1,0 +1,29 @@
+{
+  "task": "T020",
+  "timestamp": "2026-07-27T07:59:30Z",
+  "command": "go test ./internal/supervisor -run TestFakeExecutorLifecycle",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "test": "TestFakeExecutorLifecycle",
+    "fake_cases": [
+      "exact success",
+      "timeout despite exit zero",
+      "signal",
+      "OOM",
+      "cleanup failure",
+      "executor error"
+    ],
+    "lifecycle": "recorder-owned zero-based sequence with validated CREATED/STARTED/TERM/KILL/WAITED/CLEANED transitions",
+    "classification": "timeout, signal, OOM, forced cleanup, missing cleanup, execution error, and nonzero status fail closed",
+    "real_workers_started": 0
+  },
+  "artifacts": {
+    "internal/supervisor/executor.go": "sha256:a2c7cf708c4a280ff10075f2887c2b4241ac855020bd2b5c3642619887ab592e",
+    "internal/supervisor/process_record.go": "sha256:f90b90e259e1b81cd500451b2c4930b9d3724014748a88077cdc12cb47efa2b6",
+    "internal/supervisor/fake_executor_test.go": "sha256:9e615a85181b41a2aaceb152213fbb9480d8ea3717603d929813229172d5d39b"
+  }
+}

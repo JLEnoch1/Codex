@@ -1,0 +1,10 @@
+{
+  "schema_version": "dex-anchor/v1",
+  "anchor_id": "anchor:2222222222222222222222222222222222222222222222222222222222222222",
+  "artifact_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "dex_sha256": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+  "method_descriptor": "Lexample/Device;->readId()Ljava/lang/String;",
+  "file_offset": 128,
+  "code_unit_offset": 8,
+  "confidence": "EXACT_INSTRUCTION"
+}

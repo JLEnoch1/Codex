@@ -1,0 +1,27 @@
+{
+  "task": "T029",
+  "timestamp": "2026-07-27T08:20:26Z",
+  "command": "go test ./internal/gate -run TestStreamingArtifactIdentity",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "status": "passed"
+  },
+  "assertions": {
+    "access": "read-only",
+    "algorithm": "streaming SHA-256",
+    "maximum_bytes": 1073741824,
+    "frozen_fixture_digest": "sha256:8c2d7b12c2ba7648c56e8ed1a57f2ef83352167a74ce4722f0039f6f2ae26c98",
+    "input_bytes_preserved": true,
+    "archive_parsing": false,
+    "apk_installation_or_execution": false,
+    "non_regular_and_oversized_rejected": true
+  },
+  "artifacts": {
+    "internal/gate/artifact_identity.go": "sha256:6f5b1821f715702651e214dac3bf0f82a55d779d5805e94fa214c6ba7a4a72ec",
+    "internal/gate/authorization_test.go": "sha256:5fd7635c28444d3eb2de383ffa83cb293f5fe9d32b652f723d27eb004dc85a98"
+  }
+}

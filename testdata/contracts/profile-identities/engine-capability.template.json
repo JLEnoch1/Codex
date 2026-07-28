@@ -1,0 +1,16 @@
+{
+  "schema_version": "engine-capability-manifest/v1",
+  "producer": {
+    "name": "fixture-adapter",
+    "version": "2.15.1",
+    "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "supported_features": ["fixed-device-id-to-network-rule"],
+  "unsupported_features": ["dynamic-code-loading"],
+  "completion_protocol": {
+    "success_markers": ["API_RETURNED"],
+    "empty_markers": ["EMPTY_COMPLETE"],
+    "fatal_patterns": ["FATAL"]
+  },
+  "output_schemas": ["analysis-result/v1", "taint-path/v1"]
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:dex-anchor:v1",
+  "title": "dex-anchor/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "anchor_id", "artifact_sha256", "dex_sha256", "method_descriptor", "file_offset", "code_unit_offset", "confidence"],
+  "properties": {
+    "schema_version": {"const": "dex-anchor/v1"},
+    "anchor_id": {"type": "string", "pattern": "^anchor:[0-9a-f]{64}$"},
+    "artifact_sha256": {"$ref": "#/$defs/digest"},
+    "dex_sha256": {"$ref": "#/$defs/digest"},
+    "method_descriptor": {"type": "string", "minLength": 3, "maxLength": 4096},
+    "file_offset": {"type": "integer", "minimum": 0, "maximum": 1073741824},
+    "code_unit_offset": {"type": "integer", "minimum": 0, "maximum": 536870912},
+    "confidence": {"const": "EXACT_INSTRUCTION"}
+  },
+  "$defs": {"digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}}
+}

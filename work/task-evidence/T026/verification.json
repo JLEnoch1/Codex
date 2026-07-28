@@ -1,0 +1,39 @@
+{
+  "task": "T026",
+  "timestamp": "2026-07-27T08:15:08Z",
+  "command": "go test ./tests/e2e -run TestRequestGateFixtures",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "status": "passed",
+    "scenario_count": 10
+  },
+  "coverage": [
+    "authorized",
+    "missing authorization",
+    "expired authorization",
+    "valid but out of scope",
+    "artifact mismatched",
+    "missing allowlist",
+    "explicit empty allowlist",
+    "absent output",
+    "existing empty output",
+    "non-empty output"
+  ],
+  "assertions": {
+    "apk_identity_frozen": true,
+    "every_apk_has_explicit_authorization": true,
+    "out_of_scope_otherwise_valid": true,
+    "absent_output_oracle": true,
+    "existing_empty_output_oracle": true,
+    "non_empty_output_preservation_oracle": true
+  },
+  "artifacts": {
+    "testdata/fixtures/request-gate/manifest.json": "sha256:5cb0abe9853708d6d184d88b22b52088598a848a5e138ada18f9c50896b89ca7",
+    "testdata/fixtures/request-gate": "sha256:c0f29feed832d17f834823749e067eb6a4b1705ba236236bb7429f835c460fa7",
+    "tests/e2e/request_gate_fixtures_test.go": "sha256:886de42add616890e5bd65a11d40f5b6148c8dcc3973ab6f31c7296ad1cfe23f"
+  }
+}

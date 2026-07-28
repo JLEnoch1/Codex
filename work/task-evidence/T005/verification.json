@@ -1,0 +1,19 @@
+{
+  "task": "T005",
+  "timestamp": "2026-07-27T07:07:15Z",
+  "command": "make test-security TEST=SEC-008A EXPECT=fail && make test-security TEST=SEC-008B EXPECT=fail",
+  "result": {
+    "exit_code": 0,
+    "SEC-008A": {
+      "test": "TestSEC008ABuildInputsAreImmutableAndOffline",
+      "observed_marker": "EXPECTED_ASSERTION_FAILURE:SEC-008A",
+      "expected_red_assertion": "toolchain.lock.json is not present before T006"
+    },
+    "SEC-008B": {
+      "test": "TestSEC008BFinalReleasePackageIsComplete",
+      "observed_marker": "EXPECTED_ASSERTION_FAILURE:SEC-008B",
+      "expected_red_assertion": "candidate.spdx.json is not present before T096"
+    }
+  },
+  "phase_independence": "Each selector executed exactly one named test and observed its own tagged assertion."
+}

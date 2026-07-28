@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec Kit Durable Implement"
+  short_description: "Run Spec Kit tasks with recovery and checkpoints"
+  default_prompt: "Use $speckit-durable-implement to execute the current feature task range continuously with durable checkpoints."

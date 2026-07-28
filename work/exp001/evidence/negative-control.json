@@ -1,0 +1,56 @@
+{
+  "artifact_sha256": "b9279ea2d5023b4f8f5dbcf6cfbb29827907bb8d1740c6476c62ed262db4e9ef",
+  "control_facts": {
+    "dex_anchors": [
+      {
+        "dex_file_offset": "0x0002ce",
+        "method_code_unit_offset": "0x0007",
+        "role": "source"
+      },
+      {
+        "dex_file_offset": "0x000326",
+        "method_code_unit_offset": "0x0007",
+        "role": "store_source_outside_network_argument"
+      },
+      {
+        "dex_file_offset": "0x00032a",
+        "method_code_unit_offset": "0x0009",
+        "role": "constant_network_argument"
+      },
+      {
+        "dex_file_offset": "0x00032e",
+        "method_code_unit_offset": "0x000b",
+        "role": "network_helper_call"
+      },
+      {
+        "dex_file_offset": "0x00038c",
+        "method_code_unit_offset": "0x0022",
+        "role": "network_write"
+      }
+    ],
+    "jadx_display_lines": {
+      "constant_network_call": 24,
+      "sink": 44,
+      "source": 28
+    },
+    "jimple_constant_propagation_evidence": {
+      "forward_helper_display_line": 28,
+      "on_create_display_line": 163
+    },
+    "network_argument": "healthcheck",
+    "network_sink_present": true,
+    "source_passed_to_sink": false,
+    "source_read": true
+  },
+  "engine_completion_evidence": "Each console log contains 'Found 0 leaks from 0 sources'; analysis-status is complete.",
+  "engine_result_artifact": "FlowDroid 2.15.1 emits no XML when zero results are found. The normalizer therefore distinguishes explicit successful-zero logs from missing output caused by failure.",
+  "finding_created": false,
+  "formal_runs": 3,
+  "result_count_each_run": [
+    0,
+    0,
+    0
+  ],
+  "schema_version": "negative-control/v1",
+  "target_rule_id": "ANDROID-DEVICE-ID-UNAPPROVED-NETWORK-001"
+}

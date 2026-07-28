@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:authorization-receipt:v1",
+  "title": "authorization-receipt/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "attestation_sha256", "artifact_sha256", "verification_result", "verified_at", "authority_reference"],
+  "properties": {
+    "schema_version": {"const": "authorization-receipt/v1"},
+    "attestation_sha256": {"$ref": "#/$defs/digest"},
+    "artifact_sha256": {"$ref": "#/$defs/digest"},
+    "verification_result": {"const": "VERIFIED"},
+    "verified_at": {"type": "string", "format": "date-time"},
+    "authority_reference": {"type": "string", "minLength": 1, "maxLength": 512}
+  },
+  "$defs": {"digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}}
+}

@@ -1,0 +1,34 @@
+{
+  "task": "T010",
+  "timestamp": "2026-07-27T07:32:37Z",
+  "command": "make test-contract TEST=CT-001-005 EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "test": "TestCT001005InputIdentityContracts",
+    "observed_marker": "EXPECTED_ASSERTION_FAILURE:CT-001-005",
+    "expected_red_assertion": "T015 local Draft 2020-12 registry and authorization consumer are pending",
+    "contracts": [
+      "DC-001",
+      "DC-002",
+      "DC-003",
+      "DC-004",
+      "DC-005"
+    ],
+    "negative_oracles_per_contract": [
+      "missing required field",
+      "unknown major version",
+      "schema bound violation",
+      "stable expected failure code"
+    ],
+    "authorization_oracle": "structurally valid DC-002 attestation bound to a different APK must yield AUTH_ARTIFACT_MISMATCH"
+  },
+  "artifacts": {
+    "internal/contracts/schema_registry.go": "sha256:49a97f60cd73729e5abce5126af36b8f9e1690eff4bc3e00ebbd68e80b39e078",
+    "tests/contract/input_identity_contracts_test.go": "sha256:a39be2183760be72d444b604f0a911c0506b2378566ee3e956f6979bdcfc6a1e",
+    "testdata/contracts/DC-001-005": "sha256:b54fb741971c5955bde5db896af481e32d847ba2ecab234f50c847984ccd587f"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "authorization-attestation/v1",
+  "subject": "Different application",
+  "operator": "Authorized Developer",
+  "purpose": "Authorized assessment of a different APK",
+  "apk_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "valid_from": "2026-07-01T00:00:00Z",
+  "valid_until": "2026-08-01T00:00:00Z",
+  "authority_reference": "ticket:SEC-5678"
+}

@@ -1,0 +1,26 @@
+{
+  "task": "T015",
+  "timestamp": "2026-07-27T07:47:34Z",
+  "command": "make test-contract TEST=CT-001-019",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "suite": "TestCT001019AllContracts",
+    "accepted_schema_count": 19,
+    "schema_copy_check": "all source and embedded schema files are byte-identical",
+    "schema_aggregate_sha256": "dedcfabeebc6d6f7e6277069fa02e126735783c9ec4f9dfb2b547a68000d959d",
+    "draft": "https://json-schema.org/draft/2020-12/schema",
+    "resource_policy": "go:embed schemas/v1/*.schema.json; external schema loading is rejected"
+  },
+  "artifacts": {
+    "internal/contracts/schema_registry.go": "sha256:b68ea6562733a5b08709d6ef39e03fdbee08d9268f9729ac75733021dc076380",
+    "internal/contracts/evidence_set.go": "sha256:9c1a5d5b8e4f6ea1bd35f64cf35cf823639ebd2f41f2984d249954e9c81ef7af",
+    "schemas/embed.go": "sha256:e65dd8a11dde94ec53538b5fd7605c064942c0cfa20f14fbc086baedf6dad2fb",
+    "tests/contract/all_contracts_test.go": "sha256:243408ab60cc8788c1bf9cc935e4a1b2238146902dd3694a133b8f048875ff38",
+    "go.mod": "sha256:889d08d3a4f82876c89d13c7677a3c8049417c3138a2a5a1bea3e3fe390004ce",
+    "go.sum": "sha256:205843fe09a915001e1803260e5dbcba2f9bf1deb4033a293ccdb7048fc7bc97"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "engine-capability-manifest/v1",
+  "producer": {
+    "name": "flowdroid-adapter",
+    "version": "2.15.1",
+    "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "supported_features": [
+    "fixed-device-id-to-network-rule",
+    "api-backed-completion"
+  ],
+  "unsupported_features": [
+    "dynamic-code-loading",
+    "native-analysis"
+  ],
+  "completion_protocol": {
+    "success_markers": ["API_RETURNED"],
+    "empty_markers": ["EMPTY_COMPLETE"],
+    "fatal_patterns": ["FATAL", "OutOfMemoryError"]
+  },
+  "output_schemas": [
+    "analysis-result/v1",
+    "taint-path/v1"
+  ]
+}

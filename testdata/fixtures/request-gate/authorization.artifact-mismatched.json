@@ -1,0 +1,10 @@
+{
+  "schema_version": "authorization-attestation/v1",
+  "subject": "com.example.authorized",
+  "operator": "Authorized Development Fixture",
+  "purpose": "Authorized static source-to-sink assessment",
+  "apk_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "valid_from": "2026-07-01T00:00:00Z",
+  "valid_until": "2027-07-01T00:00:00Z",
+  "authority_reference": "fixture:request-gate/artifact-mismatched"
+}

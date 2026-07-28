@@ -1,0 +1,32 @@
+{
+  "schema_version": "fixed-rule/v1",
+  "rule_id": "ANDROID-DEVICE-ID-UNAPPROVED-NETWORK-001",
+  "version": "1.0.0",
+  "title": "Device identifier reaches an unapproved network domain",
+  "scope": {
+    "artifact_type": "APK",
+    "evidence_type": "STATIC_REACHABILITY",
+    "vulnerability_families": [
+      "DEVICE_IDENTIFIER_TO_NETWORK"
+    ]
+  },
+  "sources": [
+    "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver,java.lang.String)>",
+    "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+    "<android.telephony.TelephonyManager: java.lang.String getImei()>",
+    "<android.telephony.TelephonyManager: java.lang.String getMeid()>"
+  ],
+  "sinks": [
+    "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+    "<java.net.Socket: java.io.OutputStream getOutputStream()>",
+    "<okhttp3.Call: okhttp3.Response execute()>"
+  ],
+  "decision": {
+    "requires_complete_source_sink_path": true,
+    "requires_artifact_bound_anchors": true,
+    "requires_network_domain_binding": true,
+    "finding_when_domain_absent_from_explicit_allowlist": true,
+    "missing_allowlist": "REJECT",
+    "explicit_empty_allowlist": "ACCEPT"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "task": "T006",
+  "timestamp": "2026-07-27T07:23:15Z",
+  "command": "make verify-lockfiles format-check vet build-reproducible test-security TEST=SEC-008A && make test-security TEST=SEC-008B EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "path_prefix": "/Users/zcy/.cache/codex-toolchains/go1.26.5-darwin-arm64/go/bin",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "lockfiles": "10 immutable inputs and 5 pinned quality checks verified",
+    "format": "clean",
+    "vet": "passed",
+    "reproducible_binary_sha256": "d2f8803e5163ece71305198dff5e60e10990dbe8de47f88ce6fd5c476de72a0e",
+    "SEC-008A": "passed",
+    "SEC-008B": {
+      "observed_marker": "EXPECTED_ASSERTION_FAILURE:SEC-008B",
+      "expected_red_assertion": "candidate.spdx.json remains absent before T096"
+    }
+  },
+  "artifacts": {
+    "Makefile": "sha256:fda79f27f068a9dd2c2f5130fe27a71f7e8d6371dfba37bac529b3b117ad0cab",
+    "build/lockfiles/toolchain.lock.json": "sha256:a4c62fca16f068e44d58c116b16d50b2168980af97377a3b6ed1e1b8a253c309",
+    "build/lockfiles/quality-tools.lock": "sha256:5590550e7dfe187240c8927cc7475738d852c2811d905708fc6beb68ca297258",
+    "profiles/rules/android-device-id-unapproved-network-001.json": "sha256:e9d5cbad4c532470f08402d2b402fc45fa08515e6a0686e501dc5a04038035bb",
+    "scripts/verify-lockfiles.py": "sha256:6d9b9f189ee7c3ecc948f4770c85697a0ec76655d654ce3a1480f0390bffe2cc",
+    "cmd/apk-source-sink/main.go": "sha256:78dd4c317171e66f640b0440a53455e1fa58b2cf56955c8ef87e74d68506e19f"
+  }
+}

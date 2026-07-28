@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apk-source-sink:scan-profile:v1",
+  "title": "scan-profile/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile_id", "rule_sha256", "policy_sha256", "engine_sha256", "image_sha256", "platform_sha256", "summary_sha256", "template_sha256", "isolation_sha256", "seccomp_sha256", "limits"],
+  "properties": {
+    "schema_version": {"const": "scan-profile/v1"},
+    "profile_id": {"type": "string", "pattern": "^profile:[a-z0-9._-]{1,128}$"},
+    "rule_sha256": {"$ref": "#/$defs/digest"},
+    "policy_sha256": {"$ref": "#/$defs/digest"},
+    "engine_sha256": {"$ref": "#/$defs/digest"},
+    "image_sha256": {"$ref": "#/$defs/digest"},
+    "platform_sha256": {"$ref": "#/$defs/digest"},
+    "summary_sha256": {"$ref": "#/$defs/digest"},
+    "template_sha256": {"$ref": "#/$defs/digest"},
+    "isolation_sha256": {"$ref": "#/$defs/digest"},
+    "seccomp_sha256": {"$ref": "#/$defs/digest"},
+    "limits": {"type": "object", "additionalProperties": false, "required": ["wall_seconds", "cpu_count", "memory_bytes", "pids", "output_bytes", "contract_bytes"], "properties": {"wall_seconds": {"type": "integer", "minimum": 1, "maximum": 600}, "cpu_count": {"type": "integer", "minimum": 1, "maximum": 4}, "memory_bytes": {"type": "integer", "minimum": 1, "maximum": 10737418240}, "pids": {"type": "integer", "minimum": 1, "maximum": 256}, "output_bytes": {"type": "integer", "minimum": 1, "maximum": 10737418240}, "contract_bytes": {"type": "integer", "minimum": 1, "maximum": 16777216}}}
+  },
+  "$defs": {"digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}}
+}

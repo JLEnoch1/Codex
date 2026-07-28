@@ -1,0 +1,70 @@
+class dummyMainClass
+{
+
+    public static 'void' dummyMainMethod(java.lang.String[])
+    {
+        'int' $i0;
+        java.lang.String[] $r0;
+
+        $r0 := @parameter0: java.lang.String[];
+
+        $i0 = 0;
+
+     label1:
+        if $i0 == 0 goto label2;
+
+        staticinvoke <dummyMainClass: android.app.Activity dummyMainMethod_com_example_exp001_negative_MainActivity(android.content.Intent)>(null);
+
+        if $i0 == 1 goto label1;
+
+     label2:
+        if $i0 == 2 goto label1;
+
+        return;
+    }
+
+    public static android.app.Activity dummyMainMethod_com_example_exp001_negative_MainActivity(android.content.Intent)
+    {
+        android.app.Application $r1;
+        'int' $i0;
+        com.example.exp001.negative.MainActivity $r0;
+        android.view.View $r2;
+        android.content.Intent parameter0;
+
+        parameter0 := @parameter0: android.content.Intent;
+
+        $i0 = 0;
+
+     label1:
+        if $i0 == 0 goto label4;
+
+        $r0 = new com.example.exp001.negative.MainActivity;
+
+        specialinvoke $r0.<com.example.exp001.negative.MainActivity: 'void' <init>()>();
+
+        interfaceinvoke $r0.<ComponentDataExchangeInterface: 'void' setDataIntent(android.content.Intent)>(parameter0);
+
+        $r1 = <il.ac.tau.MyApplicationHolder: android.app.Application application>;
+
+        virtualinvoke $r0.<com.example.exp001.negative.MainActivity: 'void' onCreate(android.os.Bundle)>(null);
+
+     label2:
+        if $i0 == 2 goto label3;
+
+        $r2 = new android.view.View;
+
+        specialinvoke $r2.<android.view.View: 'void' <init>(android.content.Context)>(null);
+
+     label3:
+        if $i0 == 3 goto label2;
+
+        if $i0 == 4 goto label2;
+
+        if $i0 != 5 goto label2;
+
+        if $i0 == 6 goto label1;
+
+     label4:
+        return $r0;
+    }
+}

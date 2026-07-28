@@ -1,0 +1,32 @@
+{
+  "task": "T009",
+  "timestamp": "2026-07-27T07:29:50Z",
+  "command": "make test-unit test-operational TEST=UT-001,OPT-004 EXPECT=fail",
+  "environment": {
+    "go": "go1.26.5 darwin/arm64",
+    "configuration_fingerprint": "f23cf1d232eaa56786a410e33bef9f7f4c87ff99a8a1dd455c1205fef787f9ed"
+  },
+  "result": {
+    "exit_code": 0,
+    "tests": [
+      "TestUT001CanonicalIdentityVectors",
+      "TestOPT004ThreeRunReplayIdentity"
+    ],
+    "observed_marker": "EXPECTED_ASSERTION_FAILURE:UT-001,OPT-004",
+    "expected_red_assertion": "T014/T016 strict parsing and canonical identity are not implemented",
+    "covered_vectors": [
+      "RFC 8785 ordering and known SHA-256",
+      "semantic-field selection excludes run telemetry",
+      "three-run replay identity",
+      "semantic changes alter identity",
+      "duplicate keys",
+      "IEEE-754 unsafe integers",
+      "invalid UTF-8"
+    ]
+  },
+  "artifacts": {
+    "internal/contracts/canonical.go": "sha256:e3d1d6e1d2f237338c0ed2e1497faf8ee1f08491308f5abd3990b8f51e8d6f40",
+    "internal/contracts/canonical_test.go": "sha256:383730d75df2419597400fbcf99d0808a459e271780e0698d0bbf2306f155de0",
+    "tests/operational/replay_identity_test.go": "sha256:2b965b8af5ca1ecddba1defab1b3af0bca9e2b455ca380d5603fd8b6c1f7c83a"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "analysis-result/v1",
+  "scan_id": "scan:12345678",
+  "result_kind": "EMPTY",
+  "exit_code": 0,
+  "signal": null,
+  "fatal_status": "NONE",
+  "completion_proof": {
+    "kind": "EMPTY_COMPLETE",
+    "marker": "API returned with zero complete paths",
+    "source_sha256": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "raw_refs": [
+    "raw/flowdroid.log"
+  ],
+  "producer": {
+    "name": "flowdroid-adapter",
+    "version": "2.15.1",
+    "sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "profile_sha256": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

@@ -1,0 +1,190 @@
+Processing 'work/exp001/build/negative/negative-signed.apk'...
+Opened 'work/exp001/build/negative/negative-signed.apk', DEX version '035'
+Class #0            -
+  Class descriptor  : 'Lcom/example/exp001/negative/MainActivity;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Landroid/app/Activity;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lcom/example/exp001/negative/MainActivity;)
+      name          : 'TEST_ENDPOINT'
+      type          : 'Ljava/lang/String;'
+      access        : 0x001a (PRIVATE STATIC FINAL)
+      value         : "https://collector.invalid/upload"
+  Instance fields   -
+    #0              : (in Lcom/example/exp001/negative/MainActivity;)
+      name          : 'observedDeviceIdentifier'
+      type          : 'Ljava/lang/String;'
+      access        : 0x0002 (PRIVATE)
+  Direct methods    -
+    #0              : (in Lcom/example/exp001/negative/MainActivity;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+0002d8:                                        |[0002d8] com.example.exp001.negative.MainActivity.<init>:()V
+0002e8: 7010 0000 0000                         |0000: invoke-direct {v0}, Landroid/app/Activity;.<init>:()V // method@0000
+0002ee: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=20
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/example/exp001/negative/MainActivity;
+
+    #1              : (in Lcom/example/exp001/negative/MainActivity;)
+      name          : 'forwardToNetwork'
+      type          : '(Ljava/lang/String;)V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 2
+      insns size    : 4 16-bit code units
+0002f0:                                        |[0002f0] com.example.exp001.negative.MainActivity.forwardToNetwork:(Ljava/lang/String;)V
+000300: 7020 0800 1000                         |0000: invoke-direct {v0, v1}, Lcom/example/exp001/negative/MainActivity;.transmit:(Ljava/lang/String;)V // method@0008
+000306: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=39
+        0x0003 line=40
+      locals        :
+        0x0000 - 0x0004 reg=0 this Lcom/example/exp001/negative/MainActivity;
+        0x0000 - 0x0004 reg=1 (null) Ljava/lang/String;
+
+    #2              : (in Lcom/example/exp001/negative/MainActivity;)
+      name          : 'readDeviceIdentifier'
+      type          : '()Ljava/lang/String;'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 12 16-bit code units
+0002b0:                                        |[0002b0] com.example.exp001.negative.MainActivity.readDeviceIdentifier:()Ljava/lang/String;
+0002c0: 0000                                   |0000: nop // spacer
+0002c2: 6e10 0500 0200                         |0001: invoke-virtual {v2}, Lcom/example/exp001/negative/MainActivity;.getContentResolver:()Landroid/content/ContentResolver; // method@0005
+0002c8: 0c00                                   |0004: move-result-object v0
+0002ca: 1a01 1a00                              |0005: const-string v1, "android_id" // string@001a
+0002ce: 7120 0200 1000                         |0007: invoke-static {v0, v1}, Landroid/provider/Settings$Secure;.getString:(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String; // method@0002
+0002d4: 0c00                                   |000a: move-result-object v0
+0002d6: 1100                                   |000b: return-object v0
+      catches       : (none)
+      positions     :
+        0x0000 line=33
+        0x0001 line=34
+        0x0005 line=33
+      locals        :
+        0x0000 - 0x000c reg=2 this Lcom/example/exp001/negative/MainActivity;
+
+    #3              : (in Lcom/example/exp001/negative/MainActivity;)
+      name          : 'transmit'
+      type          : '(Ljava/lang/String;)V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 2
+      insns size    : 66 16-bit code units
+000338:                                        |[000338] com.example.exp001.negative.MainActivity.transmit:(Ljava/lang/String;)V
+000348: 0000                                   |0000: nop // spacer
+00034a: 1200                                   |0001: const/4 v0, #int 0 // #0
+00034c: 2201 0900                              |0002: new-instance v1, Ljava/net/URL; // type@0009
+000350: 1a02 2300                              |0004: const-string v2, "https://collector.invalid/upload" // string@0023
+000354: 7020 1000 2100                         |0006: invoke-direct {v1, v2}, Ljava/net/URL;.<init>:(Ljava/lang/String;)V // method@0010
+00035a: 6e10 1100 0100                         |0009: invoke-virtual {v1}, Ljava/net/URL;.openConnection:()Ljava/net/URLConnection; // method@0011
+000360: 0c01                                   |000c: move-result-object v1
+000362: 1f01 0800                              |000d: check-cast v1, Ljava/net/HttpURLConnection; // type@0008
+000366: 1a00 1200                              |000f: const-string v0, "POST" // string@0012
+00036a: 6e20 0f00 0100                         |0011: invoke-virtual {v1, v0}, Ljava/net/HttpURLConnection;.setRequestMethod:(Ljava/lang/String;)V // method@000f
+000370: 1210                                   |0014: const/4 v0, #int 1 // #1
+000372: 6e20 0e00 0100                         |0015: invoke-virtual {v1, v0}, Ljava/net/HttpURLConnection;.setDoOutput:(Z)V // method@000e
+000378: 6200 0200                              |0018: sget-object v0, Ljava/nio/charset/StandardCharsets;.UTF_8:Ljava/nio/charset/Charset; // field@0002
+00037c: 6e20 0b00 0400                         |001a: invoke-virtual {v4, v0}, Ljava/lang/String;.getBytes:(Ljava/nio/charset/Charset;)[B // method@000b
+000382: 0c04                                   |001d: move-result-object v4
+000384: 6e10 0d00 0100                         |001e: invoke-virtual {v1}, Ljava/net/HttpURLConnection;.getOutputStream:()Ljava/io/OutputStream; // method@000d
+00038a: 0c00                                   |0021: move-result-object v0
+00038c: 6e20 0a00 4000                         |0022: invoke-virtual {v0, v4}, Ljava/io/OutputStream;.write:([B)V // method@000a
+000392: 6e10 0900 0000                         |0025: invoke-virtual {v0}, Ljava/io/OutputStream;.close:()V // method@0009
+000398: 3801 1900                              |0028: if-eqz v1, 0041 // +0019
+00039c: 6e10 0c00 0100                         |002a: invoke-virtual {v1}, Ljava/net/HttpURLConnection;.disconnect:()V // method@000c
+0003a2: 2814                                   |002d: goto 0041 // +0014
+0003a4: 0d04                                   |002e: move-exception v4
+0003a6: 0710                                   |002f: move-object v0, v1
+0003a8: 2805                                   |0030: goto 0035 // +0005
+0003aa: 0d04                                   |0031: move-exception v4
+0003ac: 0710                                   |0032: move-object v0, v1
+0003ae: 2809                                   |0033: goto 003c // +0009
+0003b0: 0d04                                   |0034: move-exception v4
+0003b2: 3800 0500                              |0035: if-eqz v0, 003a // +0005
+0003b6: 6e10 0c00 0000                         |0037: invoke-virtual {v0}, Ljava/net/HttpURLConnection;.disconnect:()V // method@000c
+0003bc: 2704                                   |003a: throw v4
+0003be: 0d04                                   |003b: move-exception v4
+0003c0: 3800 0500                              |003c: if-eqz v0, 0041 // +0005
+0003c4: 6e10 0c00 0000                         |003e: invoke-virtual {v0}, Ljava/net/HttpURLConnection;.disconnect:()V // method@000c
+0003ca: 0e00                                   |0041: return-void
+      catches       : 2
+        0x0002 - 0x000f
+          Ljava/io/IOException; -> 0x003b
+          <any> -> 0x0034
+        0x000f - 0x0028
+          Ljava/io/IOException; -> 0x0031
+          <any> -> 0x002e
+      positions     :
+        0x0000 line=43
+        0x0001 line=45
+        0x0009 line=46
+        0x000f line=47
+        0x0014 line=48
+        0x0018 line=49
+        0x001e line=50
+        0x0022 line=51
+        0x0025 line=52
+        0x0028 line=56
+        0x002a line=57
+        0x002e line=56
+        0x0031 line=53
+        0x0034 line=56
+        0x0037 line=57
+        0x003a line=59
+        0x003b line=53
+        0x003c line=56
+        0x003e line=57
+        0x0041 line=60
+      locals        :
+        0x0000 - 0x0042 reg=3 this Lcom/example/exp001/negative/MainActivity;
+        0x0000 - 0x0042 reg=4 (null) Ljava/lang/String;
+
+  Virtual methods   -
+    #0              : (in Lcom/example/exp001/negative/MainActivity;)
+      name          : 'onCreate'
+      type          : '(Landroid/os/Bundle;)V'
+      access        : 0x0004 (PROTECTED)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 2
+      insns size    : 15 16-bit code units
+000308:                                        |[000308] com.example.exp001.negative.MainActivity.onCreate:(Landroid/os/Bundle;)V
+000318: 6f20 0100 1000                         |0000: invoke-super {v0, v1}, Landroid/app/Activity;.onCreate:(Landroid/os/Bundle;)V // method@0001
+00031e: 7010 0700 0000                         |0003: invoke-direct {v0}, Lcom/example/exp001/negative/MainActivity;.readDeviceIdentifier:()Ljava/lang/String; // method@0007
+000324: 0c01                                   |0006: move-result-object v1
+000326: 5b01 0100                              |0007: iput-object v1, v0, Lcom/example/exp001/negative/MainActivity;.observedDeviceIdentifier:Ljava/lang/String; // field@0001
+00032a: 1a01 2200                              |0009: const-string v1, "healthcheck" // string@0022
+00032e: 7020 0400 1000                         |000b: invoke-direct {v0, v1}, Lcom/example/exp001/negative/MainActivity;.forwardToNetwork:(Ljava/lang/String;)V // method@0004
+000334: 0e00                                   |000e: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=27
+        0x0003 line=28
+        0x0009 line=29
+        0x000e line=30
+      locals        :
+        0x0000 - 0x000f reg=0 this Lcom/example/exp001/negative/MainActivity;
+        0x0000 - 0x000f reg=1 (null) Landroid/os/Bundle;
+
+  source_file_idx   : 17 (MainActivity.java)
+
